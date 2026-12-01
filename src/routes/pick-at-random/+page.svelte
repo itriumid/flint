@@ -75,6 +75,8 @@
 		if (loaded) saveKept($state.snapshot(kept));
 	}
 	function change(changes: Partial<PickList>) {
+		// Any other change ends the chance to undo: undoing would take it back too.
+		undoable = undefined;
 		kept.lists = kept.lists.map((each) =>
 			each.id === kept.current ? { ...each, ...changes } : each
 		);
@@ -156,6 +158,13 @@
 		timers = [];
 	}
 	const later = (wait: number, then: () => void) => timers.push(setTimeout(then, wait));
+	/** Ends a reveal that was interrupted rather than landed, so no old name stays on the stage. */
+	function cancelReveal() {
+		stopTimers();
+		flickering = undefined;
+		dealing = false;
+		dealt = Number.POSITIVE_INFINITY;
+	}
 	const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	/** The draw comes to rest: shown in full, the ripple, and the one thing a screen reader hears. */
@@ -165,7 +174,10 @@
 		dealing = false;
 		dealt = Number.POSITIVE_INFINITY;
 		landing++;
-		announcement = PICK.stage.announce(said);
+		// Emptied, then said a moment later, so the same result twice in a row is still heard. A new
+		// draw before then cancels it, so an older result never speaks over a newer one.
+		announcement = '';
+		later(80, () => (announcement = PICK.stage.announce(said)));
 		try {
 			if (!still()) navigator.vibrate?.(24);
 		} catch {
@@ -289,7 +301,7 @@
 	}
 
 	function go() {
-		stopTimers();
+		cancelReveal();
 		undoable = undefined;
 		if (kind === 'names') pickNames();
 		else if (kind === 'numbers') pickNumbers();
@@ -318,10 +330,9 @@
 
 	// Picking a kind on the shelf puts its fields where the names were, and focus into them.
 	async function pickKind(next: Kind) {
-		stopTimers();
+		cancelReveal();
 		kind = next;
 		result = undefined;
-		flickering = undefined;
 		announcement = '';
 		await tick();
 		const target = document.getElementById(`${next}-first`) ?? document.getElementById('go');
@@ -333,17 +344,18 @@
 	// The lists on this device.
 	let listsShown = $state(false);
 	let undoable: { said: string; before: Kept } | undefined = $state();
-	function remember(said: string) {
-		undoable = { said, before: $state.snapshot(kept) };
-	}
+	const snapshot = () => $state.snapshot(kept);
 	function undo() {
 		if (!undoable) return;
+		cancelReveal();
 		kept = undoable.before;
 		undoable = undefined;
+		result = undefined;
+		typed = list.entries.map((entry) => entry.name).join('\n');
 		save();
 	}
 	function openList(id: string) {
-		stopTimers();
+		cancelReveal();
 		kept.current = id;
 		result = undefined;
 		editing = false;
@@ -360,23 +372,27 @@
 		document.getElementById('names')?.focus();
 	}
 	function forgetList() {
-		remember(PICK.lists.forgotten(listName));
+		const before = snapshot();
+		const said = PICK.lists.forgotten(listName);
 		const rest = kept.lists.filter((each) => each.id !== list.id);
 		const next = rest[0] ?? emptyList();
 		kept.lists = rest.length ? rest : [next];
 		openList(next.id);
+		undoable = { said, before };
 	}
 	function forgetLists() {
-		remember(PICK.lists.forgottenAll);
+		const before = snapshot();
 		forgetAll();
 		const fresh = emptyList();
 		kept = { lists: [fresh], current: fresh.id };
 		openList(fresh.id);
+		undoable = { said: PICK.lists.forgottenAll, before };
 	}
 	function startOver() {
-		remember(PICK.startedOver);
+		const before = snapshot();
 		change({ rounds: [] });
 		result = undefined;
+		undoable = { said: PICK.startedOver, before };
 	}
 	function putBack() {
 		const last = list.rounds.at(-1);
@@ -402,8 +418,28 @@
 
 	// Full screen, for a room or a projector: the stage over everything, and the one button.
 	let presenting = $state(false);
+	// Everything outside the stage, made inert while it covers the page, so Tab can't reach controls
+	// hidden under it; given back as it was when full screen ends.
+	let madeInert: Element[] = [];
+	function isolateStage() {
+		let node = document.getElementById('stage');
+		while (node && node !== document.body) {
+			const parent: HTMLElement | null = node.parentElement;
+			for (const sibling of parent?.children ?? []) {
+				if (sibling === node || sibling.hasAttribute('inert')) continue;
+				sibling.setAttribute('inert', '');
+				madeInert.push(sibling);
+			}
+			node = parent;
+		}
+	}
+	function releaseStage() {
+		for (const element of madeInert) element.removeAttribute('inert');
+		madeInert = [];
+	}
 	async function present() {
 		presenting = true;
+		isolateStage();
 		try {
 			await document.documentElement.requestFullscreen?.();
 		} catch {
@@ -414,6 +450,7 @@
 	}
 	function leave() {
 		presenting = false;
+		releaseStage();
 		if (document.fullscreenElement) void document.exitFullscreen?.();
 		void tick().then(() => document.getElementById('full-screen')?.focus());
 	}
@@ -442,11 +479,15 @@
 		typed = list.entries.map((entry) => entry.name).join('\n');
 
 		const leftFullScreen = () => {
-			if (!document.fullscreenElement && presenting) presenting = false;
+			if (!document.fullscreenElement && presenting) {
+				presenting = false;
+				releaseStage();
+			}
 		};
 		document.addEventListener('fullscreenchange', leftFullScreen);
 		return () => {
 			stopTimers();
+			releaseStage();
 			document.removeEventListener('fullscreenchange', leftFullScreen);
 		};
 	});
@@ -584,12 +625,16 @@
 	class="mx-auto max-w-xl px-5 pt-4 pb-20 sm:px-8 lg:grid lg:max-w-6xl lg:grid-cols-[minmax(0,1fr)_25rem] lg:items-start"
 >
 	<section
+		id="stage"
 		aria-labelledby="stage-heading"
 		class={presenting
 			? 'fixed inset-0 z-50 flex flex-col bg-bg px-5 pt-5 pb-6 sm:px-8'
 			: '-mx-5 border-y border-border sm:-mx-8 lg:sticky lg:top-6 lg:mx-0 lg:border-y-0 lg:border-r lg:pr-16'}
 	>
 		<h2 id="stage-heading" class="sr-only">{PICK.stage.label}</h2>
+		<!-- The one thing a screen reader hears from a draw: what landed, once it has. Inside the
+		     stage, so it's still heard in full screen. -->
+		<p class="sr-only" aria-live="polite">{announcement}</p>
 		<div
 			class="relative flex flex-col items-center justify-center overflow-hidden px-5 py-10 text-center {presenting
 				? 'flex-1'
@@ -803,9 +848,6 @@
 			</div>
 		{/if}
 	</section>
-
-	<!-- The one thing a screen reader hears from a draw: what landed, once it has. -->
-	<p class="sr-only" aria-live="polite">{announcement}</p>
 
 	<div class="space-y-5 pt-6 lg:pt-0 lg:pl-16">
 		{#if kind !== 'names'}
@@ -1115,9 +1157,9 @@
 			</p>
 		{:else if kind === 'dice'}
 			<div class="flex items-center justify-between gap-4">
-				<label for="dice-first" class="text-sm font-medium">{PICK.dice.count}</label>
+				<label for="dice-count" class="text-sm font-medium">{PICK.dice.count}</label>
 				{@render stepper(
-					'dice-first',
+					'dice-count',
 					dice,
 					(next) => (dice = next),
 					1,
