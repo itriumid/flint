@@ -4,3 +4,8 @@ pnpm-lock.yaml
 # Brand files, copied from the assets as they are
 /static/
 src/lib/*.svg
+
+# Impeccable's files on this machine only, rewritten by its hook after each edit (git excludes them too)
+.impeccable/hook.cache.json
+.impeccable/hook.pending.json
+.impeccable/config.local.json
