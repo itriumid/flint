@@ -59,15 +59,35 @@
 	let running = $state(false);
 	let announcement = $state('');
 
+	let wordsFailed = $state(false);
+	// Each one asked for is numbered, so a word list that arrives late can't replace a newer one.
+	let asking = 0;
+
 	async function make() {
 		const asked = kind;
+		const number = ++asking;
+		wordsFailed = false;
 		let next: string;
 		if (asked === 'password') next = makePassword(password);
 		else if (asked === 'pin') next = makePin(pinLength);
 		else if (asked === 'uuid') next = makeUuid();
 		else {
-			const words = await wordsFor(language);
-			if (kind !== asked) return;
+			// Nothing to copy while the words load: what's on screen would be the old kind.
+			if (!lists[language]) {
+				made = '';
+				copied = undefined;
+			}
+			let words: string[];
+			try {
+				words = await wordsFor(language);
+			} catch {
+				if (number === asking) {
+					wordsFailed = true;
+					announcement = PASSWORD.wordsFailed;
+				}
+				return;
+			}
+			if (number !== asking) return;
 			next = makePassphrase(words, passphrase);
 		}
 		made = next;
@@ -115,12 +135,14 @@
 
 	let copied: 'yes' | 'failed' | undefined = $state();
 	async function copy() {
-		if (!made) return;
+		const copying = made;
+		if (!copying) return;
 		try {
-			await navigator.clipboard.writeText(made);
-			copied = 'yes';
+			await navigator.clipboard.writeText(copying);
+			// Said only if it's still what's on screen.
+			if (made === copying) copied = 'yes';
 		} catch {
-			copied = 'failed';
+			if (made === copying) copied = 'failed';
 		}
 	}
 
@@ -249,7 +271,7 @@
 					{#if made}{made}{:else if kind === 'passphrase'}<span
 							class="text-lg font-medium text-muted"
 						>
-							{PASSWORD.loadingWords}
+							{wordsFailed ? PASSWORD.wordsFailed : PASSWORD.loadingWords}
 						</span>{/if}
 				</p>
 			{/if}

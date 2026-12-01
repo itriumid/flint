@@ -898,6 +898,7 @@ export const PASSWORD = {
 	language: 'Words in',
 	languages: { english: 'English', indonesian: 'Bahasa Indonesia' },
 	loadingWords: 'Getting the words ready…',
+	wordsFailed: "We couldn't get the words. Check your connection, then press Make another.",
 	credits: {
 		english: {
 			text: "English words from the EFF's long word list",

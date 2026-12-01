@@ -4,15 +4,13 @@
 	import { page } from '$app/state';
 	import { onMount, tick } from 'svelte';
 	import ToolSymbol from '#lib/ToolSymbol.svelte';
-	import { noteOpened, opened, readOpened } from '#lib/recent.svelte.js';
+	import { noteOpened, opened, peekOpened, readOpened } from '#lib/recent.svelte.js';
 	import { NAV } from '#lib/content.js';
 	import { field, smallButtonOnPage } from '#lib/styles.js';
 	import {
 		aToZ,
 		findTools,
 		needsLetters,
-		readRecent,
-		RECENT_KEY,
 		recentTools,
 		toolAt,
 		type Tool,
@@ -48,11 +46,8 @@
 
 	async function open() {
 		typed = '';
-		try {
-			recent = readRecent(localStorage.getItem(RECENT_KEY));
-		} catch {
-			recent = [];
-		}
+		// Read for the menu only, so the index behind it doesn't reshuffle while it's open.
+		recent = peekOpened();
 		dialog?.showModal();
 		await tick();
 		// With a keyboard, straight into the search; on a touch screen the keyboard would cover the
