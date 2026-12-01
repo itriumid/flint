@@ -4,18 +4,15 @@
 	import { page } from '$app/state';
 	import { onMount, tick } from 'svelte';
 	import ToolSymbol from '#lib/ToolSymbol.svelte';
+	import { noteOpened, opened, peekOpened, readOpened } from '#lib/recent.svelte.js';
 	import { NAV } from '#lib/content.js';
 	import { field, smallButtonOnPage } from '#lib/styles.js';
 	import {
 		aToZ,
 		findTools,
 		needsLetters,
-		readRecent,
-		RECENT_KEY,
 		recentTools,
 		toolAt,
-		markRecent,
-		withOpened,
 		type Tool,
 		type ToolId
 	} from '#lib/tools.js';
@@ -34,20 +31,13 @@
 	const lately = $derived(typed.trim() ? [] : recentTools(recent, current));
 
 	// The tool opened is noted when its page is reached, by any way: a link, the address bar, a
-	// bookmark. Only its id is kept, in this browser; storage that's blocked or full keeps nothing.
+	// bookmark. On every other page the list is read again, so the header and the index follow a
+	// tool opened in another tab.
 	function note(path: string) {
 		const tool = toolAt(path);
-		try {
-			recent = readRecent(localStorage.getItem(RECENT_KEY));
-			// Kept current on every page, since another tab may have opened a tool meanwhile.
-			markRecent(recent);
-			if (!tool) return;
-			const opened = withOpened(recent, tool.id);
-			localStorage.setItem(RECENT_KEY, JSON.stringify(opened));
-			markRecent(opened);
-		} catch {
-			// Nothing kept, nothing lost: the list just has no "Opened lately".
-		}
+		if (tool) noteOpened(tool.id);
+		else readOpened();
+		recent = opened.tools;
 	}
 	afterNavigate(({ to }) => {
 		dialog?.close();
@@ -56,11 +46,8 @@
 
 	async function open() {
 		typed = '';
-		try {
-			recent = readRecent(localStorage.getItem(RECENT_KEY));
-		} catch {
-			recent = [];
-		}
+		// Read for the menu only, so the index behind it doesn't reshuffle while it's open.
+		recent = peekOpened();
 		dialog?.showModal();
 		await tick();
 		// With a keyboard, straight into the search; on a touch screen the keyboard would cover the

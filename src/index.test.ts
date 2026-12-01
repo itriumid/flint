@@ -22,6 +22,15 @@ describe('the tools opened lately, before the index is drawn', () => {
 				expect(css).toContain(`:root[data-recent${position}='${id}'] [data-tool='${id}']`);
 	});
 
+	it('show every tool in the header, at each position shown', () => {
+		const css = readFileSync('src/app.css', 'utf8');
+		for (let position = 1; position <= RECENT_SHOWN; position++)
+			for (const id of ids)
+				expect(css).toContain(
+					`:root[data-recent${position}='${id}'] .header-tool[data-tool='${id}']`
+				);
+	});
+
 	it('are put on the root after a tool is opened, and taken off when there are fewer', () => {
 		const attributes = new Map<string, string>();
 		const root = {

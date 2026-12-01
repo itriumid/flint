@@ -1,11 +1,11 @@
 // Flint's tools, in one list: the index's fields, its A-to-Z list and the header's "All tools" all
 // read from here, so a new tool is added once. The words are in content.ts; this file decides the
-// order, which tools the header links to, and how a search finds them.
+// order and how a search finds them.
 
-import { IMAGES, INDEX, NAV, PDF, PICK, QR_CODE, SPLIT_BILL, WHATSAPP } from './content';
+import { IMAGES, INDEX, NAV, PASSWORD, PDF, PICK, QR_CODE, SPLIT_BILL, WHATSAPP } from './content';
 import { matchChoices } from './search';
 
-export type ToolId = 'split-bill' | 'whatsapp' | 'qr-code' | 'images' | 'pdf' | 'pick';
+export type ToolId = 'split-bill' | 'whatsapp' | 'qr-code' | 'images' | 'pdf' | 'pick' | 'password';
 
 export interface Tool {
 	id: ToolId;
@@ -17,7 +17,7 @@ export interface Tool {
 	line: string;
 	/** What leaves the device when it's used. */
 	leaves: string;
-	/** Its start on the index, when it's featured. */
+	/** Its start on the index. */
 	start: string;
 	/** Words people might search for that aren't in its name or line: what they want done. */
 	searchTerms: string;
@@ -87,14 +87,19 @@ export const TOOLS: Tool[] = [
 		start: INDEX.starts.pick,
 		searchTerms:
 			'random picker name wheel draw lottery raffle door prize arisan winner choose decide shuffle order team group number generator dice roll coin flip heads tails'
+	},
+	{
+		id: 'password',
+		path: PASSWORD.path,
+		name: PASSWORD.name,
+		short: NAV.password,
+		line: PASSWORD.line,
+		leaves: INDEX.leaves.password,
+		start: INDEX.starts.password,
+		searchTerms:
+			'password generator passphrase pin code secure strong random generate login account uuid guid id diceware words'
 	}
 ];
-
-/** How many tools the header links to directly, from 1024px, beside "All tools". */
-export const FEATURED_COUNT = 3;
-
-export const featured = (tools: Tool[] = TOOLS) => tools.slice(0, FEATURED_COUNT);
-export const theRest = (tools: Tool[] = TOOLS) => tools.slice(FEATURED_COUNT);
 
 /** Tools A to Z by name, under their first letter. */
 export function aToZ(tools: Tool[] = TOOLS): { letter: string; tools: Tool[] }[] {

@@ -1,12 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
 	aToZ,
-	featured,
 	findTools,
 	needsLetters,
 	readRecent,
 	recentTools,
-	theRest,
 	toolAt,
 	TOOLS,
 	withOpened,
@@ -28,26 +26,6 @@ const extra = (name: string, searchTerms = ''): Tool => ({
 });
 
 describe('the index', () => {
-	it('leads with three tools, and the rest wait in the A-to-Z list', () => {
-		expect(featured()).toHaveLength(3);
-		expect(names(theRest())).toEqual([
-			'Resize and convert images',
-			'Combine and shrink PDFs',
-			'Pick at random'
-		]);
-		expect(theRest(TOOLS.slice(0, 3))).toEqual([]);
-	});
-
-	it('puts tools past the featured ones in the rest', () => {
-		const more = [...TOOLS, extra('Word counter')];
-		expect(names(theRest(more))).toEqual([
-			'Resize and convert images',
-			'Combine and shrink PDFs',
-			'Pick at random',
-			'Word counter'
-		]);
-	});
-
 	it('gives every tool a path, a line, what leaves it and a start', () => {
 		for (const tool of TOOLS) {
 			expect(tool.path).toMatch(/^\//);
@@ -59,8 +37,8 @@ describe('the index', () => {
 describe('aToZ', () => {
 	it('groups tools by their first letter, in order', () => {
 		const groups = aToZ([...TOOLS, extra('Stopwatch'), extra('Unit converter')]);
-		expect(groups.map((group) => group.letter)).toEqual(['C', 'P', 'Q', 'R', 'S', 'U', 'W']);
-		expect(names(groups[4].tools)).toEqual(['Split bill', 'Stopwatch']);
+		expect(groups.map((group) => group.letter)).toEqual(['C', 'M', 'P', 'Q', 'R', 'S', 'U', 'W']);
+		expect(names(groups[5].tools)).toEqual(['Split bill', 'Stopwatch']);
 	});
 });
 
@@ -75,6 +53,7 @@ describe('findTools', () => {
 	it('is every tool, A to Z, with nothing typed', () => {
 		expect(names(findTools(''))).toEqual([
 			'Combine and shrink PDFs',
+			'Make a password',
 			'Pick at random',
 			'QR code',
 			'Resize and convert images',
