@@ -14,6 +14,7 @@
 		RECENT_KEY,
 		recentTools,
 		toolAt,
+		markRecent,
 		withOpened,
 		type Tool,
 		type ToolId
@@ -38,8 +39,12 @@
 		const tool = toolAt(path);
 		try {
 			recent = readRecent(localStorage.getItem(RECENT_KEY));
+			// Kept current on every page, since another tab may have opened a tool meanwhile.
+			markRecent(recent);
 			if (!tool) return;
-			localStorage.setItem(RECENT_KEY, JSON.stringify(withOpened(recent, tool.id)));
+			const opened = withOpened(recent, tool.id);
+			localStorage.setItem(RECENT_KEY, JSON.stringify(opened));
+			markRecent(opened);
 		} catch {
 			// Nothing kept, nothing lost: the list just has no "Opened lately".
 		}
@@ -178,7 +183,7 @@
 				{#if !found.length}<p class="mt-4 text-sm text-muted">{NAV.noMatch(typed.trim())}</p>{/if}
 			{:else}
 				<h3 class="mt-4 text-sm font-bold text-muted">{NAV.aToZ}</h3>
-				<!-- Under their initials only once a letter holds two tools, as on the index. -->
+				<!-- Under their initials only once a letter holds two tools. -->
 				{#if needsLetters(groups)}
 					{#each groups as group (group.letter)}
 						<div class="mt-2 flex gap-4 border-t border-border pt-2">

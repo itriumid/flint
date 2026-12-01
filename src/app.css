@@ -35,55 +35,148 @@
 }
 
 /*
- * The index's first featured field: the inverse of the page, so the row of fields always starts on
- * a strong edge. On a dark page it is the light theme's elevated paper (#F1F1F1: text 12.5:1, muted 4.7:1,
- * rose text 4.8:1, control edge 4.0:1); on a light page it is graphite (text 13.0:1, muted 6.2:1,
- * pink 9.4:1, control edge 3.7:1, the pink focus outline 9.4:1).
+ * The index's tool fields, all the same size, A to Z on a first visit. Once tools have been opened
+ * on this device, up to three of them lead, most recent first, under "Opened lately": static/theme.js
+ * reads their ids before the page is drawn and puts them on the root (data-recent1, -2, -3), and
+ * these rules move those fields to the front, so nothing jumps once the page has loaded. A tool
+ * added to Flint needs its id here and in static/theme.js; src/index.test.ts checks both.
  */
-.inverse-field {
-	--bg: #f1f1f1;
-	--surface: #ffffff;
-	--border: #e4e4e4;
-	--text: #2b2b2b;
-	--muted: #6b6b6b;
-	--accent: #febfca;
-	--on-accent: #2b2b2b;
-	--accent-edge: #c46475;
-	--accent-text: #a84d60;
-	--focus: #2b2b2b;
-	--control-border: #767676;
+.tool-field {
+	order: 2;
+}
+
+.recent-heading {
+	order: -4;
+	display: none;
+}
+
+.rest-heading {
+	order: 1;
+	display: none;
+}
+
+:root[data-recent1] .recent-heading,
+:root[data-recent1] .rest-heading {
+	display: block;
+}
+
+:root[data-recent1='split-bill'] [data-tool='split-bill'],
+:root[data-recent1='whatsapp'] [data-tool='whatsapp'],
+:root[data-recent1='qr-code'] [data-tool='qr-code'],
+:root[data-recent1='images'] [data-tool='images'],
+:root[data-recent1='pdf'] [data-tool='pdf'],
+:root[data-recent1='pick'] [data-tool='pick'] {
+	order: -3;
+}
+
+:root[data-recent2='split-bill'] [data-tool='split-bill'],
+:root[data-recent2='whatsapp'] [data-tool='whatsapp'],
+:root[data-recent2='qr-code'] [data-tool='qr-code'],
+:root[data-recent2='images'] [data-tool='images'],
+:root[data-recent2='pdf'] [data-tool='pdf'],
+:root[data-recent2='pick'] [data-tool='pick'] {
+	order: -2;
+}
+
+:root[data-recent3='split-bill'] [data-tool='split-bill'],
+:root[data-recent3='whatsapp'] [data-tool='whatsapp'],
+:root[data-recent3='qr-code'] [data-tool='qr-code'],
+:root[data-recent3='images'] [data-tool='images'],
+:root[data-recent3='pdf'] [data-tool='pdf'],
+:root[data-recent3='pick'] [data-tool='pick'] {
+	order: -1;
+}
+
+/*
+ * The leading fields' tones, by position: the first is the inverse of the page, so the row starts
+ * on a strong edge, and the second a step off it; the rest sit on the page. On a first visit that's
+ * the first two A to Z, after that the two opened last. A tone belongs to the position, not the tool.
+ *
+ * The inverse, on a dark page, is the light theme's elevated paper (#F1F1F1: text 12.5:1, muted
+ * 4.7:1, rose text 4.8:1, control edge 4.0:1); on a light page it is graphite (text 13.0:1, muted
+ * 6.2:1, pink 9.4:1, control edge 3.7:1, the pink focus outline 9.4:1). Its colors are kept on the
+ * root by theme, so the fields that take it need no theme rules of their own.
+ */
+:root {
+	--inverse-bg: #f1f1f1;
+	--inverse-surface: #ffffff;
+	--inverse-border: #e4e4e4;
+	--inverse-text: #2b2b2b;
+	--inverse-muted: #6b6b6b;
+	--inverse-accent-edge: #c46475;
+	--inverse-accent-text: #a84d60;
+	--inverse-focus: #2b2b2b;
+	--inverse-control-border: #767676;
+	--step-bg: var(--surface);
+}
+
+@media (prefers-color-scheme: light) {
+	:root:not([data-theme='dark']) {
+		--inverse-bg: #2b2b2b;
+		--inverse-surface: #2b2b2b;
+		--inverse-border: #474747;
+		--inverse-text: #f2f2f2;
+		--inverse-muted: #aaaaaa;
+		--inverse-accent-edge: #febfca;
+		--inverse-accent-text: #febfca;
+		--inverse-focus: #febfca;
+		--inverse-control-border: #8a8a8a;
+		--step-bg: var(--elevated);
+	}
+}
+
+:root[data-theme='light'] {
+	--inverse-bg: #2b2b2b;
+	--inverse-surface: #2b2b2b;
+	--inverse-border: #474747;
+	--inverse-text: #f2f2f2;
+	--inverse-muted: #aaaaaa;
+	--inverse-accent-edge: #febfca;
+	--inverse-accent-text: #febfca;
+	--inverse-focus: #febfca;
+	--inverse-control-border: #8a8a8a;
+	--step-bg: var(--elevated);
+}
+
+:root[data-theme='dark'] {
+	--step-bg: var(--surface);
+}
+
+:root:not([data-recent1]) .tool-field:nth-of-type(1),
+:root[data-recent1='split-bill'] [data-tool='split-bill'],
+:root[data-recent1='whatsapp'] [data-tool='whatsapp'],
+:root[data-recent1='qr-code'] [data-tool='qr-code'],
+:root[data-recent1='images'] [data-tool='images'],
+:root[data-recent1='pdf'] [data-tool='pdf'],
+:root[data-recent1='pick'] [data-tool='pick'] {
+	--bg: var(--inverse-bg);
+	--surface: var(--inverse-surface);
+	--border: var(--inverse-border);
+	--text: var(--inverse-text);
+	--muted: var(--inverse-muted);
+	--accent-edge: var(--inverse-accent-edge);
+	--accent-text: var(--inverse-accent-text);
+	--focus: var(--inverse-focus);
+	--control-border: var(--inverse-control-border);
 	background-color: var(--bg);
 	color: var(--text);
 }
 
-@media (prefers-color-scheme: light) {
-	:root:not([data-theme='dark']) .inverse-field {
-		--bg: #2b2b2b;
-		--surface: #2b2b2b;
-		--border: #474747;
-		--text: #f2f2f2;
-		--muted: #aaaaaa;
-		--accent: #febfca;
-		--on-accent: #2b2b2b;
-		--accent-edge: #febfca;
-		--accent-text: #febfca;
-		--focus: #febfca;
-		--control-border: #8a8a8a;
-	}
-}
-
-:root[data-theme='light'] .inverse-field {
-	--bg: #2b2b2b;
-	--surface: #2b2b2b;
-	--border: #474747;
-	--text: #f2f2f2;
-	--muted: #aaaaaa;
-	--accent: #febfca;
-	--on-accent: #2b2b2b;
-	--accent-edge: #febfca;
-	--accent-text: #febfca;
-	--focus: #febfca;
-	--control-border: #8a8a8a;
+:root:not([data-recent1]) .tool-field:nth-of-type(2),
+/* With one tool opened, the second position is the first of the rest, A to Z. */
+:root[data-recent1='split-bill']:not([data-recent2]) .tool-field:nth-child(1 of .tool-field:not([data-tool='split-bill'])),
+:root[data-recent1='whatsapp']:not([data-recent2]) .tool-field:nth-child(1 of .tool-field:not([data-tool='whatsapp'])),
+:root[data-recent1='qr-code']:not([data-recent2]) .tool-field:nth-child(1 of .tool-field:not([data-tool='qr-code'])),
+:root[data-recent1='images']:not([data-recent2]) .tool-field:nth-child(1 of .tool-field:not([data-tool='images'])),
+:root[data-recent1='pdf']:not([data-recent2]) .tool-field:nth-child(1 of .tool-field:not([data-tool='pdf'])),
+:root[data-recent1='pick']:not([data-recent2]) .tool-field:nth-child(1 of .tool-field:not([data-tool='pick'])),
+:root[data-recent2='split-bill'] [data-tool='split-bill'],
+:root[data-recent2='whatsapp'] [data-tool='whatsapp'],
+:root[data-recent2='qr-code'] [data-tool='qr-code'],
+:root[data-recent2='images'] [data-tool='images'],
+:root[data-recent2='pdf'] [data-tool='pdf'],
+:root[data-recent2='pick'] [data-tool='pick'] {
+	background-color: var(--step-bg);
 }
 
 /*

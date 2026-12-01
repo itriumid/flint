@@ -71,11 +71,11 @@ export const NAV = {
 	pick: 'Pick at random'
 };
 
-// The index leads with its featured tools, one full-width field each: what each does and what
-// leaves it, said before anyone presses its start. Under them, what never leaves.
+// The index: every tool as a field of the same size, saying what it does and what leaves it before
+// anyone presses its start. Under them, what never leaves.
 export const INDEX = {
 	intro: 'Free tools that work on your device and keep what you type there.',
-	/** The pink starts, one in each featured tool's field: equal, since the tools are peers. */
+	/** The starts, one in each tool's field: equal, since the tools are peers. */
 	starts: {
 		splitBill: 'Split a bill',
 		whatsapp: 'Chat with a number',

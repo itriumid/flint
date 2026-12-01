@@ -13,3 +13,18 @@ try {
 } catch {
 	// Storage blocked: the device's setting holds.
 }
+
+// The tools opened lately on this device, up to three, most recent first, for the index to lead
+// with before it's drawn (see .tool-field in src/app.css). Their ids only, as "All tools" keeps
+// them; the ids here are Flint's tools, the same as in src/lib/tools.ts.
+try {
+	const tools = ['split-bill', 'whatsapp', 'qr-code', 'images', 'pdf', 'pick'];
+	const opened = JSON.parse(localStorage.getItem('flint-recent-tools') ?? '[]');
+	if (Array.isArray(opened))
+		opened
+			.filter((id) => tools.includes(id))
+			.slice(0, 3)
+			.forEach((id, index) => document.documentElement.setAttribute(`data-recent${index + 1}`, id));
+} catch {
+	// Storage blocked: the index is A to Z.
+}
