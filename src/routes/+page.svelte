@@ -18,15 +18,8 @@
 		TITLE
 	} from '#lib/content.js';
 	import { actionLine, field, secondaryButtonOnPage } from '#lib/styles.js';
-	import {
-		aToZ,
-		findTools,
-		markRecent,
-		readRecent,
-		RECENT_KEY,
-		RECENT_SHOWN,
-		type ToolId
-	} from '#lib/tools.js';
+	import { aToZ, findTools, RECENT_SHOWN } from '#lib/tools.js';
+	import { opened } from '#lib/recent.svelte.js';
 	import { loadDraft } from '#lib/draft.js';
 	import { calculateBill, formatMoney } from '#lib/split-bill.js';
 	import { sharedFromHere } from '#lib/share.js';
@@ -69,18 +62,9 @@
 			}))
 	);
 
-	// The tools opened lately, read when the page runs, so the page's own order (which keyboard and
-	// screen reader follow) matches what's shown. Read from storage rather than the root's marks,
-	// since another tab may have opened a tool since; the marks are put right too.
-	let recent: ToolId[] = $state([]);
-	onMount(() => {
-		try {
-			recent = readRecent(localStorage.getItem(RECENT_KEY)).slice(0, RECENT_SHOWN);
-		} catch {
-			recent = [];
-		}
-		markRecent(recent);
-	});
+	// The tools opened lately, as "All tools" reads them when the page is reached, so the page's own
+	// order (which keyboard and screen reader follow) matches what the rules in app.css show.
+	const recent = $derived(opened.tools.slice(0, RECENT_SHOWN));
 	const leading = $derived(
 		recent
 			.map((id) => fields.find((tool) => tool.id === id))

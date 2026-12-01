@@ -1,12 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
 	aToZ,
-	featured,
 	findTools,
 	needsLetters,
 	readRecent,
 	recentTools,
-	theRest,
 	toolAt,
 	TOOLS,
 	withOpened,
@@ -28,26 +26,6 @@ const extra = (name: string, searchTerms = ''): Tool => ({
 });
 
 describe('the index', () => {
-	it('leads with three tools, and the rest wait in the A-to-Z list', () => {
-		expect(featured()).toHaveLength(3);
-		expect(names(theRest())).toEqual([
-			'Resize and convert images',
-			'Combine and shrink PDFs',
-			'Pick at random'
-		]);
-		expect(theRest(TOOLS.slice(0, 3))).toEqual([]);
-	});
-
-	it('puts tools past the featured ones in the rest', () => {
-		const more = [...TOOLS, extra('Word counter')];
-		expect(names(theRest(more))).toEqual([
-			'Resize and convert images',
-			'Combine and shrink PDFs',
-			'Pick at random',
-			'Word counter'
-		]);
-	});
-
 	it('gives every tool a path, a line, what leaves it and a start', () => {
 		for (const tool of TOOLS) {
 			expect(tool.path).toMatch(/^\//);

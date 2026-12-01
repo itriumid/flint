@@ -88,6 +88,37 @@
 }
 
 /*
+ * The header's tool links: the tools opened lately, from 1024px, in the same order as the index
+ * (the order rules above apply to them too); none before any tool has been opened.
+ */
+.header-tool {
+	display: none;
+}
+
+@media (width >= 64rem) {
+	:root[data-recent1='split-bill'] .header-tool[data-tool='split-bill'],
+	:root[data-recent1='whatsapp'] .header-tool[data-tool='whatsapp'],
+	:root[data-recent1='qr-code'] .header-tool[data-tool='qr-code'],
+	:root[data-recent1='images'] .header-tool[data-tool='images'],
+	:root[data-recent1='pdf'] .header-tool[data-tool='pdf'],
+	:root[data-recent1='pick'] .header-tool[data-tool='pick'],
+	:root[data-recent2='split-bill'] .header-tool[data-tool='split-bill'],
+	:root[data-recent2='whatsapp'] .header-tool[data-tool='whatsapp'],
+	:root[data-recent2='qr-code'] .header-tool[data-tool='qr-code'],
+	:root[data-recent2='images'] .header-tool[data-tool='images'],
+	:root[data-recent2='pdf'] .header-tool[data-tool='pdf'],
+	:root[data-recent2='pick'] .header-tool[data-tool='pick'],
+	:root[data-recent3='split-bill'] .header-tool[data-tool='split-bill'],
+	:root[data-recent3='whatsapp'] .header-tool[data-tool='whatsapp'],
+	:root[data-recent3='qr-code'] .header-tool[data-tool='qr-code'],
+	:root[data-recent3='images'] .header-tool[data-tool='images'],
+	:root[data-recent3='pdf'] .header-tool[data-tool='pdf'],
+	:root[data-recent3='pick'] .header-tool[data-tool='pick'] {
+		display: list-item;
+	}
+}
+
+/*
  * The leading fields' tones, by position: the first is the inverse of the page, so the row starts
  * on a strong edge, and the second a step off it; the rest sit on the page. On a first visit that's
  * the first two A to Z, after that the two opened last. A tone belongs to the position, not the tool.
@@ -143,12 +174,12 @@
 }
 
 :root:not([data-recent1]) .tool-field:nth-of-type(1),
-:root[data-recent1='split-bill'] [data-tool='split-bill'],
-:root[data-recent1='whatsapp'] [data-tool='whatsapp'],
-:root[data-recent1='qr-code'] [data-tool='qr-code'],
-:root[data-recent1='images'] [data-tool='images'],
-:root[data-recent1='pdf'] [data-tool='pdf'],
-:root[data-recent1='pick'] [data-tool='pick'] {
+:root[data-recent1='split-bill'] .tool-field[data-tool='split-bill'],
+:root[data-recent1='whatsapp'] .tool-field[data-tool='whatsapp'],
+:root[data-recent1='qr-code'] .tool-field[data-tool='qr-code'],
+:root[data-recent1='images'] .tool-field[data-tool='images'],
+:root[data-recent1='pdf'] .tool-field[data-tool='pdf'],
+:root[data-recent1='pick'] .tool-field[data-tool='pick'] {
 	--bg: var(--inverse-bg);
 	--surface: var(--inverse-surface);
 	--border: var(--inverse-border);
@@ -170,12 +201,12 @@
 :root[data-recent1='images']:not([data-recent2]) .tool-field:nth-child(1 of .tool-field:not([data-tool='images'])),
 :root[data-recent1='pdf']:not([data-recent2]) .tool-field:nth-child(1 of .tool-field:not([data-tool='pdf'])),
 :root[data-recent1='pick']:not([data-recent2]) .tool-field:nth-child(1 of .tool-field:not([data-tool='pick'])),
-:root[data-recent2='split-bill'] [data-tool='split-bill'],
-:root[data-recent2='whatsapp'] [data-tool='whatsapp'],
-:root[data-recent2='qr-code'] [data-tool='qr-code'],
-:root[data-recent2='images'] [data-tool='images'],
-:root[data-recent2='pdf'] [data-tool='pdf'],
-:root[data-recent2='pick'] [data-tool='pick'] {
+:root[data-recent2='split-bill'] .tool-field[data-tool='split-bill'],
+:root[data-recent2='whatsapp'] .tool-field[data-tool='whatsapp'],
+:root[data-recent2='qr-code'] .tool-field[data-tool='qr-code'],
+:root[data-recent2='images'] .tool-field[data-tool='images'],
+:root[data-recent2='pdf'] .tool-field[data-tool='pdf'],
+:root[data-recent2='pick'] .tool-field[data-tool='pick'] {
 	background-color: var(--step-bg);
 }
 

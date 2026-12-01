@@ -370,8 +370,8 @@ It replaced Featured, then the rest (three tools as full-bleed fields, the other
 them), which replaced Two halves (two tools, one seam), which replaced the Rantang (#73), the
 Device Map (#71) and the line-item strip (#70).
 
-Every page's header holds Flint's mark and name, the first three tools in the registry
-(`FEATURED_COUNT` in `src/lib/tools.ts`) as direct links from 1024px,
+Every page's header holds Flint's mark and name, the tools opened lately on this device (up to
+three, most recent first, none before any has been opened) as direct links from 1024px,
 and "All tools", one button that opens every tool with a search by name or task, the ones opened
 lately on this device first. Switching tools stays one press and a word away however many there
 are.
@@ -427,7 +427,7 @@ stacked rounded boxes. On Split bill the owner turned down the same stack: "too 
   in its field and over its title.
 - Pink only at one primary action per tool view, focus and the mark. The index has no pink button:
   each field's start is a rose action line with the arrow.
-- The header is the mark, the first three tools from 1024px, and "All tools": a dialog with a
+- The header is the mark, the tools opened lately from 1024px, and "All tools": a dialog with a
   search, "Opened lately" and A to Z.
 - A tool page opens with its title: the tool's symbol and its name in extra-bold type, as in its
   field, and the introduction under it.
@@ -659,7 +659,8 @@ above the names it groups, and is hidden from screen readers.
   column, the answer in its own column beside the form.
 - **Gutters:** 1.25rem on phones (`gutter-phone`), 2rem from 640 px (`gutter-wide`).
 - **Header:** one row in the 72rem column, 1.5rem above and below: the mark and "Flint" on the
-  left; on the right the first three tools' links, 2rem apart, from 1024 px only, then "All tools".
+  left; on the right the links to the tools opened lately, 2rem apart, from 1024 px only, then
+  "All tools".
   Below 1024 px the row is the mark, the name and "All tools", nothing else.
 - **"All tools":** a modal dialog. On phones it fills the screen (`100dvh`), padded 1.25rem; from
   640 px it is a centered panel 32rem wide (`menu-width`), at most 80% of the screen's height,
@@ -1495,15 +1496,19 @@ go instead, each row with the arrow.
 ### Navigation
 
 The header is the same plain row on every page, in the 72rem column: Flint's mark and name on the
-left; on the right, the first three tools (`FEATURED_COUNT`) from 1024 px and "All tools" at
-every width, so a person can go from one tool to any other in one press, or a press and a word.
+left; on the right, the tools opened lately on this device from 1024 px and "All tools" at every
+width, so a person can go back to a tool they use in one press, or to any other in a press and a
+word. No tool is linked for everyone: on a first visit the right holds "All tools" alone. As on
+the index, `static/theme.js` marks the root before the page is drawn, the rules on `.header-tool`
+in `app.css` show those links in order, and once the page runs only those are in the list, in
+that order (`src/lib/recent.svelte.ts` keeps the list for the header, the index and "All tools").
 
 - **Mark:** the knapped stone, filled pink with its ripples cut in graphite, and no tile: one file
   for either theme (the compact one, 2.25rem tall, its ripples heavier). Beside it "Flint", bold
   at 1.25rem, 0.625rem away, at every width, underlined on the index (2 px, 6 px below,
   `aria-current="page"`). Mark and name are one link home.
 - **Tool links:** from 1024 px, each of those tools' symbol (1.25rem) and its short name ("Split
-  bill", "WhatsApp", "QR code") in nav type, 0.5rem apart, at least 2.75rem tall, 2rem between
+  bill", "WhatsApp", "Combine PDFs") in nav type, 0.5rem apart, at least 2.75rem tall, 2rem between
   them, in the list named "Tools". The page you're on is underlined (2 px, 6 px below the text,
   `aria-current="page"`); the others underline on hover. Below 1024 px they are left to "All
   tools".
@@ -1609,8 +1614,8 @@ it's announced once.
 - **Don't** use pink as decoration, or give pink two meanings in one view: a tool has one pink
   button, and the index has none: its starts are rose action lines, one in each field. The
   fields, the search, "All tools", the shelf, the code and the symbols are never pink.
-- **Don't** list every tool in the header: it holds the first three (`FEATURED_COUNT`) from
-  1024 px and "All tools".
+- **Don't** list every tool in the header, or a fixed few for everyone: it holds the tools opened
+  lately on this device, up to three, from 1024 px, and "All tools".
 - **Don't** add a structural gray outside the palette. Its one exception, the error panel's raised
   border in dark mode (#4f4f4f), is a structural step above a palette gray; a new one needs the same
   reason, and a color change otherwise belongs in `@itrium/palettes`.

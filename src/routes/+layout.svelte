@@ -10,7 +10,8 @@
 	import ThemeChoice from '#lib/ThemeChoice.svelte';
 	import ToolSymbol from '#lib/ToolSymbol.svelte';
 	import ToolsMenu from '#lib/ToolsMenu.svelte';
-	import { featured } from '#lib/tools.js';
+	import { RECENT_SHOWN, TOOLS } from '#lib/tools.js';
+	import { opened } from '#lib/recent.svelte.js';
 	import { updates } from '#lib/updates.svelte.js';
 	import {
 		ABOUT_ITRIUM,
@@ -35,6 +36,14 @@
 	const toolLink =
 		'inline-flex min-h-11 items-center gap-2 underline-offset-[6px] decoration-2 hover:underline aria-[current=page]:underline';
 	const home = $derived(page.url.pathname === '/');
+	const headerTools = $derived(
+		opened.tools.length
+			? opened.tools
+					.slice(0, RECENT_SHOWN)
+					.map((id) => TOOLS.find((tool) => tool.id === id))
+					.filter((tool) => tool !== undefined)
+			: TOOLS
+	);
 
 	// A new version of Flint, installed and waiting, is offered rather than switched to silently.
 	onMount(() => updates.watch());
@@ -92,9 +101,9 @@
 	Skip to content
 </a>
 
-<!-- Flint's mark and the way to every tool, on every page. On a desktop the tools the index leads
-     with are a click away, the page you're on underlined; everywhere, "All tools" opens the whole
-     collection with a search, and the tools opened lately first. -->
+<!-- Flint's mark and the way to every tool, on every page. On a desktop the tools opened lately on
+     this device are a click away, the page you're on underlined, and none before any has been
+     opened; everywhere, "All tools" opens the whole collection with a search. -->
 <header
 	class="mx-auto flex max-w-6xl items-center justify-between gap-x-4 px-5 py-6 sm:gap-x-6 sm:px-8"
 >
@@ -110,8 +119,10 @@
 	</a>
 	<nav aria-label={NAV.label} class="flex items-center gap-8">
 		<ul class="hidden items-center gap-8 font-semibold whitespace-nowrap lg:flex">
-			{#each featured() as tool (tool.id)}
-				<li>
+			<!-- Before the page runs, every tool is here and hidden, and the rules on .header-tool in
+			     app.css show the ones static/theme.js marked; after, only those, in their order. -->
+			{#each headerTools as tool (tool.id)}
+				<li data-tool={tool.id} class="header-tool">
 					<a
 						href={resolve(tool.path as '/')}
 						aria-current={page.url.pathname === resolve(tool.path as '/') ? 'page' : undefined}
