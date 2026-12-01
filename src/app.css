@@ -163,6 +163,13 @@
 }
 
 :root:not([data-recent1]) .tool-field:nth-of-type(2),
+/* With one tool opened, the second position is the first of the rest, A to Z. */
+:root[data-recent1='split-bill']:not([data-recent2]) .tool-field:nth-child(1 of .tool-field:not([data-tool='split-bill'])),
+:root[data-recent1='whatsapp']:not([data-recent2]) .tool-field:nth-child(1 of .tool-field:not([data-tool='whatsapp'])),
+:root[data-recent1='qr-code']:not([data-recent2]) .tool-field:nth-child(1 of .tool-field:not([data-tool='qr-code'])),
+:root[data-recent1='images']:not([data-recent2]) .tool-field:nth-child(1 of .tool-field:not([data-tool='images'])),
+:root[data-recent1='pdf']:not([data-recent2]) .tool-field:nth-child(1 of .tool-field:not([data-tool='pdf'])),
+:root[data-recent1='pick']:not([data-recent2]) .tool-field:nth-child(1 of .tool-field:not([data-tool='pick'])),
 :root[data-recent2='split-bill'] [data-tool='split-bill'],
 :root[data-recent2='whatsapp'] [data-tool='whatsapp'],
 :root[data-recent2='qr-code'] [data-tool='qr-code'],

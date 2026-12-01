@@ -18,7 +18,15 @@
 		TITLE
 	} from '#lib/content.js';
 	import { actionLine, field, secondaryButtonOnPage } from '#lib/styles.js';
-	import { aToZ, findTools } from '#lib/tools.js';
+	import {
+		aToZ,
+		findTools,
+		markRecent,
+		readRecent,
+		RECENT_KEY,
+		RECENT_SHOWN,
+		type ToolId
+	} from '#lib/tools.js';
 	import { loadDraft } from '#lib/draft.js';
 	import { calculateBill, formatMoney } from '#lib/split-bill.js';
 	import { sharedFromHere } from '#lib/share.js';
@@ -60,6 +68,25 @@
 				start: tool.id === 'split-bill' && draft ? IN_PROGRESS.continue : tool.start
 			}))
 	);
+
+	// The tools opened lately, read when the page runs, so the page's own order (which keyboard and
+	// screen reader follow) matches what's shown. Read from storage rather than the root's marks,
+	// since another tab may have opened a tool since; the marks are put right too.
+	let recent: ToolId[] = $state([]);
+	onMount(() => {
+		try {
+			recent = readRecent(localStorage.getItem(RECENT_KEY)).slice(0, RECENT_SHOWN);
+		} catch {
+			recent = [];
+		}
+		markRecent(recent);
+	});
+	const leading = $derived(
+		recent
+			.map((id) => fields.find((tool) => tool.id === id))
+			.filter((tool): tool is (typeof fields)[number] => Boolean(tool))
+	);
+	const rest = $derived(fields.filter((tool) => !recent.includes(tool.id)));
 
 	// The search under Flint's name: the tools that answer it, under the field, as it's typed.
 	let typed = $state('');
@@ -130,61 +157,75 @@
 <div
 	class="mx-auto grid max-w-6xl grid-cols-2 gap-px overflow-hidden border-t border-border lg:grid-cols-3"
 >
+	<!-- In reading order once the page has loaded: "Opened lately" and its tools, then "A to Z" and
+	     the rest. Before that the page is the same for everyone, the headings first and every tool
+	     A to Z, and the rules on .tool-field show the same order; keyboard and screen reader follow
+	     the page's own order, so it's put right as soon as the page runs. -->
 	<h2 class="recent-heading col-span-full px-5 pt-6 pb-3 font-bold {hairlines} sm:px-8">
 		{NAV.recent}
 	</h2>
+	{#each leading as tool (tool.id)}
+		{@render toolField(tool)}
+	{/each}
 	<h2 class="rest-heading col-span-full px-5 pt-8 pb-3 font-bold {hairlines} sm:px-8">
 		{NAV.aToZ}
 	</h2>
-	{#each fields as tool (tool.id)}
-		<section
-			data-tool={tool.id}
-			class="tool-field group relative flex flex-col bg-bg {hairlines} px-4 pt-6 pb-6 sm:px-8 sm:pt-8 lg:min-h-[24rem]"
-			aria-labelledby="{tool.id}-name"
-		>
-			<ToolSymbol tool={tool.id} class="size-7 sm:size-9" />
-			<h3
-				id="{tool.id}-name"
-				class="mt-3 text-xl leading-[1.05] font-extrabold tracking-[-0.03em] break-words underline-offset-4 group-hover:underline sm:mt-4 sm:text-3xl lg:text-4xl"
-			>
-				{tool.name}
-			</h3>
-			<!-- With a bill in progress, Split bill says that bill here instead, in three lines kept
-			     for it, so nothing moves when it arrives after the page loads. -->
-			<p
-				class="mt-2 text-sm leading-snug sm:mt-3 sm:text-lg {tool.id === 'split-bill'
-					? 'min-h-[3.9em]'
-					: ''}"
-			>
-				{tool.line}
-			</p>
-			<h4 class="mt-4 text-xs font-bold text-muted sm:text-sm">{INDEX.leavesHeading}</h4>
-			<p class="mt-1 text-sm leading-snug sm:text-base">{tool.leaves}</p>
-			{#if tool.id === 'split-bill'}
-				<!-- A bill shared from this device, in room kept for it, so nothing moves when it arrives;
-				     above the field's own link, so it takes its own press. -->
-				<p class="relative z-10 mt-2 min-h-14 text-sm">
-					{#if shared}
-						{shared.text}
-						<a href={resolve(`/split-bill#bill=${shared.bill}`)} class="group/shared {actionLine}">
-							{shared.action}<Arrow
-								class="transition-transform duration-200 motion-safe:group-hover/shared:translate-x-1"
-							/>
-						</a>
-					{/if}
-				</p>
-			{/if}
-			<!-- The way into the tool, in rose with the arrow; it stretches over the whole field, so
-			     the field takes the press anywhere. -->
-			<a
-				href={resolve(tool.path as '/')}
-				class="{actionLine} mt-auto self-start pt-5 text-sm font-bold after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-(--focus) sm:text-lg"
-			>
-				{tool.start}<Arrow class={arrowMove} />
-			</a>
-		</section>
+	{#each rest as tool (tool.id)}
+		{@render toolField(tool)}
 	{/each}
 </div>
+
+{#snippet toolField(tool: (typeof fields)[number])}
+	<section
+		data-tool={tool.id}
+		class="tool-field group relative flex flex-col bg-bg {hairlines} px-4 pt-6 pb-6 sm:px-8 sm:pt-8 lg:min-h-[24rem]"
+		aria-labelledby="{tool.id}-name"
+	>
+		<ToolSymbol tool={tool.id} class="size-7 sm:size-9" />
+		<h3
+			id="{tool.id}-name"
+			class="mt-3 text-xl leading-[1.05] font-extrabold tracking-[-0.03em] break-words underline-offset-4 group-hover:underline sm:mt-4 sm:text-3xl lg:text-4xl"
+		>
+			{tool.name}
+		</h3>
+		<!-- With a bill in progress, Split bill says that bill here instead, in three lines kept
+		     for it, so nothing moves when it arrives after the page loads. -->
+		<p
+			class="mt-2 text-sm leading-snug sm:mt-3 sm:text-lg {tool.id === 'split-bill'
+				? 'min-h-[3.9em]'
+				: ''}"
+		>
+			{tool.line}
+		</p>
+		<h4 class="mt-4 text-xs font-bold text-muted sm:text-sm">{INDEX.leavesHeading}</h4>
+		<p class="mt-1 text-sm leading-snug sm:text-base">{tool.leaves}</p>
+		{#if tool.id === 'split-bill'}
+			<!-- A bill shared from this device, in room kept for it, so nothing moves when it arrives;
+			     above the field's own link, so it takes its own press. -->
+			<p class="mt-2 min-h-14 text-sm">
+				{#if shared}
+					{shared.text}
+					<a
+						href={resolve(`/split-bill#bill=${shared.bill}`)}
+						class="group/shared relative z-10 {actionLine}"
+					>
+						{shared.action}<Arrow
+							class="transition-transform duration-200 motion-safe:group-hover/shared:translate-x-1"
+						/>
+					</a>
+				{/if}
+			</p>
+		{/if}
+		<!-- The way into the tool, in rose with the arrow; it stretches over the whole field, so
+		     the field takes the press anywhere. -->
+		<a
+			href={resolve(tool.path as '/')}
+			class="{actionLine} mt-auto self-start pt-5 text-sm font-bold after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-(--focus) sm:text-lg"
+		>
+			{tool.start}<Arrow class={arrowMove} />
+		</a>
+	</section>
+{/snippet}
 
 <!-- Under the fields: what never leaves the device, then the bigger tools on sites of their own,
      and the source that proves it all. -->

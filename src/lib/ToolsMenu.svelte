@@ -39,6 +39,8 @@
 		const tool = toolAt(path);
 		try {
 			recent = readRecent(localStorage.getItem(RECENT_KEY));
+			// Kept current on every page, since another tab may have opened a tool meanwhile.
+			markRecent(recent);
 			if (!tool) return;
 			const opened = withOpened(recent, tool.id);
 			localStorage.setItem(RECENT_KEY, JSON.stringify(opened));

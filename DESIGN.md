@@ -1010,8 +1010,10 @@ others A to Z under them: with six tools, three of them were always second.
   headings show only then. The page is prerendered, so `static/theme.js` reads the recent ids
   (`flint-recent-tools`, already kept for "All tools") before the page is drawn and marks the
   root (`data-recent1` to `3`); rules on `.tool-field` in `app.css` move those fields to the front
-  with CSS `order`, so nothing jumps after loading. `markRecent` keeps the marks current when a
-  tool is opened without a reload. A new tool needs its id in both files: `src/index.test.ts`
+  with CSS `order`, so nothing jumps after loading. CSS `order` moves only what's seen, so once
+  the page runs it reads the list itself and puts those fields first in its own order too, which
+  keyboard and screen reader follow; `markRecent` keeps the marks current, including after another
+  tab opened a tool. With one tool opened, the second tone goes to the first of the rest. A new tool needs its id in both files: `src/index.test.ts`
   checks them against the registry.
 - **The tones, by position:** the first field is the inverse of the page, the second a step off
   it, the rest on the page itself: on a first visit the first two A to Z, after that the two
