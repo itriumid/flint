@@ -67,7 +67,8 @@ export const NAV = {
 	whatsapp: 'WhatsApp',
 	qrCode: 'QR code',
 	images: 'Resize images',
-	pdf: 'Combine PDFs'
+	pdf: 'Combine PDFs',
+	pick: 'Pick at random'
 };
 
 // The index leads with its featured tools, one full-width field each: what each does and what
@@ -80,7 +81,8 @@ export const INDEX = {
 		whatsapp: 'Chat with a number',
 		qrCode: 'Make a code',
 		images: 'Resize an image',
-		pdf: 'Combine PDFs'
+		pdf: 'Combine PDFs',
+		pick: 'Pick a name'
 	},
 	leavesHeading: 'What leaves it',
 	leaves: {
@@ -88,12 +90,13 @@ export const INDEX = {
 		whatsapp: 'A chat you open, sent to WhatsApp with the number and message you typed.',
 		qrCode: 'Nothing. The code is made on your device, and the file stays there.',
 		images: 'Nothing. Your images are changed on your device and saved there.',
-		pdf: 'Nothing. Your files are put together on your device and saved there.'
+		pdf: 'Nothing. Your files are put together on your device and saved there.',
+		pick: 'Nothing. Names are drawn on your device, and your lists are kept there.'
 	},
 	stays: {
 		heading: 'Nothing else leaves',
 		facts: [
-			'What you type, your bill in progress, your theme and the tools you opened lately stay on this device.',
+			'What you type, your bill in progress, your lists of names, your theme and the tools you opened lately stay on this device.',
 			'No cookies, no analytics, no trackers.',
 			'With no connection, every tool still opens.'
 		]
@@ -657,4 +660,172 @@ export const PDF = {
 	/** Under Save, before it's pressed, where it opens the share sheet. */
 	shareHint: 'Save opens the share sheet: choose Save to Files to keep it.',
 	shared: 'Shared.'
+};
+
+export const PICK = {
+	path: '/pick-at-random' as const,
+	name: 'Pick at random',
+	description:
+		'Pick a name from a list, put everyone in order or split them into groups, fairly. Draw numbers, roll dice or flip a coin. On your device: nothing is sent.',
+	introduction:
+		'Pick from a list of names, as often as you like, fairly. Your lists stay on this device.',
+	/** On the index and in "All tools": what the tool does. */
+	line: 'Pick a name, an order or groups, fairly.',
+	/** The stage, where what's drawn lands. */
+	stage: {
+		/** For screen readers: what the stage is. */
+		label: 'The pick',
+		noNames: 'Add a few names, then see who it is.',
+		ready: 'Who will it be?',
+		readyElse: 'Ready when you are.',
+		/** Under a single pick. */
+		fromList: (list: string) => `Picked from ${list}.`,
+		/** A list given no name of its own is left unnamed here. */
+		round: (round: number, list: string) =>
+			list ? `Round ${round} of ${list}.` : `Round ${round}.`,
+		stillToGo: (count: number) =>
+			count === 0
+				? 'Everyone has been picked.'
+				: count === 1
+					? '1 still to go.'
+					: `${count} still to go.`,
+		several: (count: number) => (count === 1 ? '1 picked' : `${count} picked`),
+		order: 'In this order',
+		group: (number: number) => `Group ${number}`,
+		skip: 'Show them all',
+		/** What a screen reader hears once the draw lands, and nothing before. */
+		announce: (result: string) => `Picked: ${result}.`
+	},
+	names: {
+		label: 'Names',
+		placeholder: 'Andi\nBudi\nCitra',
+		hint: 'One a line, or between commas. Numbers and bullets from a copied list are taken off.',
+		count: (count: number) => (count === 1 ? '1 name' : `${count} names`),
+		repeated: (count: number) =>
+			count === 1
+				? "A name was there twice: it's in once."
+				: `${count} names were there twice: each is in once.`,
+		inList: 'in',
+		edit: 'Edit',
+		done: 'Done'
+	},
+	chances: {
+		add: 'Give someone more chances',
+		remove: 'Everyone gets one chance',
+		hint: 'A name with 3 chances is 3 times as likely to be picked.',
+		label: (name: string) => `Chances for ${name}`,
+		less: (name: string) => `One chance fewer for ${name}`,
+		more: (name: string) => `One more chance for ${name}`
+	},
+	ways: {
+		legend: 'How to pick',
+		one: 'One',
+		several: 'Several',
+		order: 'Order',
+		groups: 'Groups'
+	},
+	howMany: 'How many',
+	groups: {
+		legend: 'Make groups by',
+		count: 'Number of groups',
+		size: 'People in each',
+		fewer: 'One fewer',
+		more: 'One more'
+	},
+	leaveOut: "Leave out who's been picked",
+	picked: (count: number) => (count === 1 ? '1 picked so far.' : `${count} picked so far.`),
+	startOver: 'Start over',
+	startedOver: 'Everyone is back in.',
+	everyonePicked: "Everyone's been picked. Start over to draw from everyone again.",
+	putBack: (names: string) => `Put ${names} back`,
+	pick: {
+		one: 'Pick',
+		again: 'Pick again',
+		several: (count: number) => `Pick ${count}`,
+		order: 'Put in order',
+		groups: 'Make groups'
+	},
+	fullScreen: 'Full screen',
+	leaveFullScreen: 'Done',
+	history: {
+		show: 'Picked so far',
+		hide: "Hide who's been picked",
+		round: (round: number) => `Round ${round}`,
+		none: 'Nobody yet.'
+	},
+	lists: {
+		heading: 'Your lists',
+		show: 'Your lists',
+		hide: 'Hide your lists',
+		/** A list given no name of its own is called by its first names. */
+		untitled: (names: string[]) =>
+			names.length === 0
+				? 'A new list'
+				: names.length <= 3
+					? names.length === 1
+						? names[0]
+						: `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`
+					: `${names.slice(0, 2).join(', ')} and ${names.length - 2} more`,
+		nameLabel: 'Name of this list',
+		namePlaceholder: 'Arisan, Team, Raffle…',
+		names: (count: number) => (count === 1 ? '1 name' : `${count} names`),
+		left: (left: number, all: number) => `${left} of ${all} still to go`,
+		current: 'Open',
+		new: 'New list',
+		forget: 'Forget this list',
+		forgetAll: 'Forget all lists',
+		forgotten: (name: string) => `Forgot ${name}.`,
+		forgottenAll: 'Forgot all your lists.',
+		undo: 'Undo',
+		kept: "Your lists are kept in this browser, on this device only, and never sent anywhere: each list's name, its names and chances, and who's been picked from it. Forget one under Your lists, or all of them here."
+	},
+	share: {
+		action: 'Share this list',
+		copied: "Link copied. It carries the names and chances, not who's been picked.",
+		failed: "We couldn't copy it. Here's the link to select and copy yourself:",
+		opened: (name: string) => `Opened ${name} from a link, and kept it with your lists.`
+	},
+	fair: "Every name has the same chance unless you give someone more, drawn with your browser's own random numbers, the kind used for passwords.",
+	kinds: {
+		names: 'Names',
+		numbers: 'Numbers',
+		dice: 'Dice',
+		coin: 'A coin'
+	},
+	kindsFor: {
+		names: 'Pick from a list',
+		numbers: 'Between two numbers',
+		dice: 'Up to ten at once',
+		coin: 'Heads or tails'
+	},
+	shelf: 'Something other than names',
+	shelfElse: 'Something else',
+	numbers: {
+		from: 'From',
+		to: 'To',
+		count: 'How many',
+		repeats: 'A number can come up twice',
+		draw: 'Draw',
+		problems: {
+			'not-whole': 'Use whole numbers.',
+			'too-large': 'Keep each number within a billion either side of zero.',
+			'too-many': 'Draw from 1 to 1,000 numbers at a time.',
+			'not-enough':
+				"There aren't that many numbers in the range. Draw fewer, or let a number come up twice."
+		}
+	},
+	dice: {
+		count: 'How many dice',
+		sides: 'Sides',
+		roll: 'Roll',
+		total: (total: number) => `Total ${total}`,
+		/** For screen readers: a roll, as its dice and their total. */
+		rolled: (rolls: number[], total: number) =>
+			rolls.length === 1 ? `${rolls[0]}` : `${rolls.join(', ')}, total ${total}`
+	},
+	coin: {
+		flip: 'Flip',
+		heads: 'Heads',
+		tails: 'Tails'
+	}
 };

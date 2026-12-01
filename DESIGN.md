@@ -1443,6 +1443,33 @@ shrink PDFs it is Save. The size's unit, the format, a row's Save, "Add images",
 pages' sheets and numbers, Turn and Remove and the places to put a lifted page are graphite,
 white or outlined, however much they're used.
 
+### The stage (signature, Pick at random)
+
+Pick at random (`src/routes/pick-at-random/+page.svelte`; draws in `src/lib/random.ts`, lists in
+`src/lib/lists.ts`) leads with the stage, where what's drawn lands, and puts the controls under it;
+from 1024 px the stage is the wider column, with the vertical hairline between. The stage is
+full-bleed between hairlines on phones, no card. Waiting, it holds one muted line in display
+weight ("Who will it be?"). A single name flickers through the list in muted type, slowing down,
+then lands in the text color as large as it fits (five sizes by its longest word), settling from a
+touch larger while three rings spread from it and fade: the ripple in Flint's mark, drawn in
+`--accent-edge` (deep rose on light, pink on dark) and only while they move. Several names, an
+order and groups are dealt in one at a time; groups in columns under "Group 1" headings, with
+"Show them all" to skip ahead. With reduced motion everything lands at once with no rings; a screen
+reader hears only the result, from one polite live region. Full screen puts the stage over the
+page with the pink button and Done under it.
+
+- **Controls:** "12 names in [list]" with Edit; the ways (One, Several, Order, Groups) as a
+  segmented pill, chosen in graphite; "Leave out who's been picked" with the count and Start over;
+  the one pink button; Full screen and Picked so far as outlined buttons. More chances wait behind a
+  small button, as WhatsApp's message does. Numbers, dice and a coin sit on the kind shelf.
+- **Your lists:** opened from the list's name: a name field, the lists as ruled rows, New list,
+  Forget this list, and Share this list (the list after the #).
+- **What's kept:** the sentence saying what's kept, where, and how to forget it, with Forget all
+  lists under it, is always on the page under the fairness line, never folded away. It's a
+  condition of the storage: it stays.
+- **Full screen** makes everything outside the stage inert, so Tab can't reach what it covers;
+  the live region sits inside the stage so results are still heard.
+
 ### Tool title and panel
 
 A tool page's title (`src/lib/ToolTitle.svelte`, used by every tool) says the tool as its field

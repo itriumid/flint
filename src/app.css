@@ -255,3 +255,75 @@ html {
 	--surface: var(--band-raised);
 	--border: #4f4f4f;
 }
+
+/*
+ * Pick at random's landing: rings spread from a drawn name and fade, the ripple in Flint's mark,
+ * while the name settles from a touch larger. Drawn in --accent-edge, deep rose on a light page and
+ * pink on a dark one, since pastel pink lines vanish on white; pink only while they move. Names
+ * dealt into a list or groups come in one at a time. With reduced motion, none of it: the result
+ * is simply there.
+ */
+@keyframes pick-ripple {
+	from {
+		transform: scale(0.3);
+		opacity: 0.9;
+	}
+	to {
+		transform: scale(1);
+		opacity: 0;
+	}
+}
+
+.pick-ripple circle {
+	stroke: var(--accent-edge);
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: pick-ripple 1200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.pick-ripple circle:nth-child(2) {
+	animation-delay: 150ms;
+}
+
+.pick-ripple circle:nth-child(3) {
+	animation-delay: 300ms;
+}
+
+@keyframes pick-land {
+	from {
+		transform: scale(1.08);
+	}
+	to {
+		transform: scale(1);
+	}
+}
+
+.pick-land {
+	animation: pick-land 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes pick-in {
+	from {
+		opacity: 0;
+		transform: translateY(0.35em);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.pick-in {
+	animation: pick-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.pick-ripple {
+		display: none;
+	}
+
+	.pick-land,
+	.pick-in {
+		animation: none;
+	}
+}
