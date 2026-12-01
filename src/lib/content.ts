@@ -777,7 +777,7 @@ export const PICK = {
 		forgotten: (name: string) => `Forgot ${name}.`,
 		forgottenAll: 'Forgot all your lists.',
 		undo: 'Undo',
-		kept: "Your lists are kept in this browser, on this device only, and never sent anywhere: each list's name, its names and chances, and who's been picked from it. Forget a list here to remove it, or clear this site's data in your browser to remove them all."
+		kept: "Your lists are kept in this browser, on this device only, and never sent anywhere: each list's name, its names and chances, and who's been picked from it. Forget one under Your lists, or all of them here."
 	},
 	share: {
 		action: 'Share this list',

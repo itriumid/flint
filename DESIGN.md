@@ -1463,8 +1463,12 @@ page with the pink button and Done under it.
   the one pink button; Full screen and Picked so far as outlined buttons. More chances wait behind a
   small button, as WhatsApp's message does. Numbers, dice and a coin sit on the kind shelf.
 - **Your lists:** opened from the list's name: a name field, the lists as ruled rows, New list,
-  Forget this list, Share this list (the list after the #), and the sentence saying what's kept,
-  where, and how to forget it. That sentence is a condition of the storage: it stays.
+  Forget this list, and Share this list (the list after the #).
+- **What's kept:** the sentence saying what's kept, where, and how to forget it, with Forget all
+  lists under it, is always on the page under the fairness line, never folded away. It's a
+  condition of the storage: it stays.
+- **Full screen** makes everything outside the stage inert, so Tab can't reach what it covers;
+  the live region sits inside the stage so results are still heard.
 
 ### Tool title and panel
 

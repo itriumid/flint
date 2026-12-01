@@ -963,10 +963,6 @@
 							{/if}
 						</div>
 					{/if}
-					<p class="mt-4 text-sm leading-relaxed text-muted">{PICK.lists.kept}</p>
-					<button type="button" onclick={forgetLists} class="{textButton} mt-2">
-						{PICK.lists.forgetAll}
-					</button>
 				</section>
 			{/if}
 
@@ -1231,6 +1227,14 @@
 
 		{#if kind === 'names'}
 			<p class="text-sm leading-relaxed text-muted">{PICK.fair}</p>
+			<!-- What's kept, where, and how to forget it: always on the page, beside the lists. It's
+			     the condition the storage was approved on (AGENTS.md). -->
+			<div>
+				<p class="text-sm leading-relaxed text-muted">{PICK.lists.kept}</p>
+				<button type="button" onclick={forgetLists} class="{textButton} mt-2">
+					{PICK.lists.forgetAll}
+				</button>
+			</div>
 		{/if}
 
 		<!-- The other kinds, quiet until one is picked: each row says what it draws. -->
