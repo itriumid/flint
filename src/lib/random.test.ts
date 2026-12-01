@@ -198,6 +198,15 @@ describe('the reveal', () => {
 		for (let at = 1; at < shown.length; at++) expect(shown[at]).not.toBe(shown[at - 1]);
 	});
 
+	it('never repeats a name before landing with only two names', () => {
+		for (const landing of ['Andi', 'Budi'])
+			for (let run = 0; run < 200; run++) {
+				const shown = flicker(['Andi', 'Budi'], landing, 18);
+				expect(shown.at(-1)).toBe(landing);
+				for (let at = 1; at < shown.length; at++) expect(shown[at]).not.toBe(shown[at - 1]);
+			}
+	});
+
 	it('has nothing to flicker with one name', () => {
 		expect(flicker(['Andi'], 'Andi', 20)).toEqual(['Andi']);
 	});

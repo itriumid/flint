@@ -199,16 +199,15 @@ export function flicker(
 	frames: number,
 	source: Source = browser
 ): string[] {
-	if (names.length < 2) return [landing];
-	const shown: string[] = [];
+	if (new Set(names).size < 2) return [landing];
+	// Walked back from the landing: each frame only has to differ from the one after it, which
+	// two names can always do, so the landing is always a change.
+	const shown = [landing];
 	for (let frame = 0; frame < frames - 1; frame++) {
-		const last = shown.at(-1);
-		// The last before landing isn't the one landing either, so the landing is a change.
-		const avoid = new Set([last, frame === frames - 2 ? landing : undefined]);
-		const choices = names.filter((name) => !avoid.has(name));
-		shown.push(choices.length ? choices[randomBelow(choices.length, source)] : names[0]);
+		const choices = names.filter((name) => name !== shown[0]);
+		shown.unshift(choices[randomBelow(choices.length, source)]);
 	}
-	return [...shown, landing];
+	return shown;
 }
 
 /**
