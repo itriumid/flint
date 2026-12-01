@@ -149,7 +149,7 @@
 				/>
 			</a>
 			<p>© {new Date().getFullYear()} Itrium</p>
-			<!-- On the index, the facts under the featured fields say this in full, right above. -->
+			<!-- On the index, the facts under the tools say this in full, right above. -->
 			{#if page.url.pathname === resolve('/split-bill')}<p>{NO_TRACKING_BILLS}</p>
 			{:else if page.url.pathname !== '/'}<p>{NO_TRACKING}</p>{/if}
 			<ThemeChoice />

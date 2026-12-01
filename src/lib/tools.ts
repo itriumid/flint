@@ -1,6 +1,6 @@
 // Flint's tools, in one list: the index's fields, its A-to-Z list and the header's "All tools" all
 // read from here, so a new tool is added once. The words are in content.ts; this file decides the
-// order, which tools the index leads with, and how a search finds them.
+// order, which tools the header links to, and how a search finds them.
 
 import { IMAGES, INDEX, NAV, PDF, PICK, QR_CODE, SPLIT_BILL, WHATSAPP } from './content';
 import { matchChoices } from './search';
@@ -90,10 +90,7 @@ export const TOOLS: Tool[] = [
 	}
 ];
 
-/**
- * How many tools the index leads with, as full-width fields. The rest wait in the A-to-Z list
- * under them, which only appears once there's a rest.
- */
+/** How many tools the header links to directly, from 1024px, beside "All tools". */
 export const FEATURED_COUNT = 3;
 
 export const featured = (tools: Tool[] = TOOLS) => tools.slice(0, FEATURED_COUNT);
@@ -175,6 +172,18 @@ export function recentTools(recent: ToolId[], current?: ToolId, tools: Tool[] = 
 		.slice(0, RECENT_SHOWN)
 		.map((id) => tools.find((tool) => tool.id === id))
 		.filter((tool): tool is Tool => Boolean(tool));
+}
+
+/**
+ * Puts the tools opened lately on the page's root, as static/theme.js does before the page is
+ * drawn, so the index leads with them after a tool was opened without reloading the page.
+ */
+export function markRecent(recent: ToolId[], root: HTMLElement = document.documentElement) {
+	for (let position = 1; position <= RECENT_SHOWN; position++) {
+		const id = recent[position - 1];
+		if (id) root.setAttribute(`data-recent${position}`, id);
+		else root.removeAttribute(`data-recent${position}`);
+	}
 }
 
 /** The tool a path belongs to, if any. */
