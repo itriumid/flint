@@ -63,9 +63,25 @@ export function makePassword(options: PasswordOptions, source?: Source): string 
 	}
 }
 
-/** About how many bits of strength a password has: its length times the bits of each character. */
+/**
+ * How many bits of strength a password has: the log of how many passwords it could have been.
+ * Only those holding every set asked for are kept, so the ones missing a set are taken off (by
+ * inclusion and exclusion, as a share of all of them, so the numbers stay small).
+ */
 export function passwordBits(options: PasswordOptions): number {
-	return clampLength(options.length) * Math.log2(characterSets(options).join('').length);
+	const sets = characterSets(options);
+	const all = sets.join('').length;
+	const length = clampLength(options.length);
+	let share = 0;
+	for (let missing = 0; missing < 1 << sets.length; missing++) {
+		const left = sets.reduce(
+			(size, set, index) => (missing & (1 << index) ? size - set.length : size),
+			all
+		);
+		const sign = (-1) ** [...missing.toString(2)].filter((bit) => bit === '1').length;
+		share += sign * (left / all) ** length;
+	}
+	return length * Math.log2(all) + Math.log2(share);
 }
 
 /** What a character is, for telling them apart on screen. */

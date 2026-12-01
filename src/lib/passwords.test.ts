@@ -75,6 +75,16 @@ describe('passwords', () => {
 		expect(Math.round(passwordBits(DEFAULT_PASSWORD))).toBe(122);
 	});
 
+	it('count only the passwords that hold every kind asked for', () => {
+		// 12 from 24 lowercase and 8 digits is 60 bits, less those with no digit or no letter.
+		const options = { ...DEFAULT_PASSWORD, length: 12, upper: false, symbols: false };
+		const qualifying = 32 ** 12 - 24 ** 12 - 8 ** 12;
+		expect(passwordBits(options)).toBeCloseTo(Math.log2(qualifying), 9);
+		expect(strength(passwordBits(options))).toBe('fair');
+		// One set: nothing taken off.
+		expect(passwordBits({ ...options, digits: false })).toBeCloseTo(12 * Math.log2(24), 9);
+	});
+
 	it('tell letters, digits and symbols apart', () => {
 		expect(['k', 'R', '7', '#'].map(characterKind)).toEqual([
 			'letter',
