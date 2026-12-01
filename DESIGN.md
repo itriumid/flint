@@ -1,6 +1,6 @@
 ---
 name: flint.itrium.id
-description: The Rhodonite Specimen, put to work. Itrium's free tools, in the same stone as itrium.id, the featured ones laid edge to edge.
+description: The Rhodonite Specimen, put to work. Itrium's free tools, in the same stone as itrium.id, every one an equal field, laid edge to edge.
 colors:
   graphite: '#2b2b2b'
   graphite-surface: '#343434'
@@ -22,10 +22,10 @@ colors:
 typography:
   tool-name:
     fontFamily: "'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif"
-    fontSize: '3.75rem'
+    fontSize: '2.25rem'
     fontWeight: 800
-    lineHeight: 0.95
-    letterSpacing: '-0.04em'
+    lineHeight: 1.05
+    letterSpacing: '-0.03em'
   display:
     fontFamily: "'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif"
     fontSize: '4.5rem'
@@ -125,11 +125,9 @@ spacing:
   part: '2rem'
   part-wide: '2.5rem'
   bar-clearance: '6.5rem'
-  field-top-phone: '2.5rem'
-  field-top: '1.5rem'
-  field-inner-gutter: '2.5rem'
-  field-height: '28rem'
-  kept-line: '3rem'
+  field-top-phone: '1.5rem'
+  field-top: '2rem'
+  field-height: '24rem'
   note-slot: '2.5rem'
   row: '3rem'
   section: '5rem'
@@ -137,8 +135,8 @@ spacing:
   symbol-nav: '1.25rem'
   symbol-title-phone: '1.75rem'
   symbol-title: '2rem'
-  symbol-field-phone: '2rem'
-  symbol-field: '2.5rem'
+  symbol-field-phone: '1.75rem'
+  symbol-field: '2.25rem'
   mark: '2.25rem'
   code-width-phone: '9.5rem'
   code-width-tablet: '11rem'
@@ -159,10 +157,7 @@ components:
     padding: '0.75rem 1.5rem'
     typography: '{typography.button}'
   start:
-    backgroundColor: '{colors.pastel-pink}'
-    textColor: '{colors.graphite}'
-    rounded: '{rounded.full}'
-    padding: '1rem 1.75rem'
+    textColor: '{colors.rose-text}'
     typography: '{typography.start}'
   button-secondary:
     backgroundColor: 'transparent'
@@ -201,7 +196,7 @@ components:
     backgroundColor: '{colors.graphite}'
     textColor: '{colors.off-white}'
     rounded: '{rounded.none}'
-    padding: '1.5rem 2.5rem 2.5rem 2rem'
+    padding: '2rem 2rem 1.5rem'
     height: '{spacing.field-height}'
   field-inverse-dark:
     backgroundColor: '{colors.paper-elevated}'
@@ -210,7 +205,7 @@ components:
     backgroundColor: '{colors.paper-elevated}'
     textColor: '{colors.graphite}'
     rounded: '{rounded.none}'
-    padding: '1.5rem 2.5rem 2.5rem 2.5rem'
+    padding: '2rem 2rem 1.5rem'
     height: '{spacing.field-height}'
   field-step-dark:
     backgroundColor: '{colors.graphite-surface}'
@@ -219,7 +214,7 @@ components:
     backgroundColor: '{colors.paper}'
     textColor: '{colors.graphite}'
     rounded: '{rounded.none}'
-    padding: '1.5rem 2rem 2.5rem 2.5rem'
+    padding: '2rem 2rem 1.5rem'
     height: '{spacing.field-height}'
   field-page-dark:
     backgroundColor: '{colors.graphite}'
@@ -361,26 +356,28 @@ workbench. The world is the same: Plus Jakarta Sans for everything, graphite and
 with its two deepenings, flat tonal surfaces, pills and soft corners, one drawn arrow. Only the job
 changes. itrium.id persuades; a tool gets out of the way.
 
-The index is Featured, then the rest: the featured tools (three, `FEATURED_COUNT` in
-`src/lib/tools.ts`) as full-bleed fields laid edge to edge, side by side from 1024px and stacked
-below it. No metaphor, no cards, no rounded boxes: the fields are the page. They have square edges
-and are told apart by tone alone. The first is always the inverse of the page (graphite on a light
-page, paper elevated on a dark one), the second a tonal step off the page, and the third the page
-itself, held between the row's two hairlines. Each field carries its tool's symbol, its name at
-poster scale, what it does, what leaves it, and one large pink start. Flint's name, its line and a
-search for a tool sit above them, a step below the tools' names, and what never leaves sits on the
-page below. Once there are more tools than fields, every tool follows A to Z: a plain list while
-each letter holds one tool, under initials once a letter holds two.
-It replaced Two halves (two tools, one seam), which replaced the Rantang (#73), the Device Map
-(#71) and the line-item strip (#70).
+The index is Equal fields: every tool (six today) as a field of the same size, two to a row on
+phones and three from 1024px, in the 72rem column, with hairlines between. No metaphor, no cards,
+no rounded boxes: the fields are the page. They have square edges and are told apart by tone. The
+first is always the inverse of the page (graphite on a light page, paper elevated on a dark one),
+the second a tonal step off the page, and the rest the page itself. Each field carries its tool's
+symbol, its name, what it does, what leaves it, and its start: a rose action line with the drawn
+arrow, its link covering the whole field. On a first visit the fields run A to Z; once tools have
+been opened on this device, up to three lead under "Opened lately" and the rest follow under "A to
+Z". Flint's name, its line and a search for a tool sit above them, and what never leaves sits on
+the page below.
+It replaced Featured, then the rest (three tools as full-bleed fields, the others A to Z under
+them), which replaced Two halves (two tools, one seam), which replaced the Rantang (#73), the
+Device Map (#71) and the line-item strip (#70).
 
-Every page's header holds Flint's mark and name, the featured tools as direct links from 1024px,
+Every page's header holds Flint's mark and name, the first three tools in the registry
+(`FEATURED_COUNT` in `src/lib/tools.ts`) as direct links from 1024px,
 and "All tools", one button that opens every tool with a search by name or task, the ones opened
 lately on this device first. Switching tools stays one press and a word away however many there
 are.
 
 A tool page follows the index. It opens with the tool's title, said as its field says it: the
-tool's symbol and its name in the same extra-bold type, the introduction under it. All five tools
+tool's symbol and its name in the same extra-bold type, the introduction under it. All six tools
 are drawn in this world, with no cards. Split bill's parts are divided by plain lines under
 extra-bold headings, items as rows between lines, and below 1024px the bill is made in three steps,
 one on screen at a time, with a graphite bar fixed to the bottom of the screen holding the step's
@@ -419,17 +416,19 @@ stacked rounded boxes. On Split bill the owner turned down the same stack: "too 
 **Key Characteristics:**
 
 - One stone with itrium.id: the same tokens, typeface, radii, button shapes and arrow.
-- The index leads with the featured tools as full-bleed fields, square-edged, side by side from
-  1024px and stacked below, their content lined up with the header's 72rem column.
+- The index is every tool as a square-edged field of the same size in the 72rem column, two to a
+  row on phones and three from 1024px, hairlines between.
 - The first field is the inverse of the page in both themes, the second a tonal step off it, the
-  third the page itself between the row's hairlines.
-- The tools' names lead the page at every width, a step above Flint's own name.
+  rest the page itself. Tones go to positions: A to Z on a first visit, the tools opened lately
+  first after that.
+- From 1024px the tools' names lead the page, a step above Flint's own name; below it, where the
+  fields are half the width, Flint's name leads (see the Tools Lead Rule).
 - Each tool has one fixed symbol, drawn in the text color, the same in the header, in "All tools",
   in its field and over its title.
-- Pink only at the featured fields' starts on the index (equal starts), and at one primary action
-  per tool view.
-- The header is the mark, the featured tools from 1024px, and "All tools": a dialog with a search,
-  "Opened lately" and A to Z.
+- Pink only at one primary action per tool view, focus and the mark. The index has no pink button:
+  each field's start is a rose action line with the arrow.
+- The header is the mark, the first three tools from 1024px, and "All tools": a dialog with a
+  search, "Opened lately" and A to Z.
 - A tool page opens with its title: the tool's symbol and its name in extra-bold type, as in its
   field, and the introduction under it.
 - Split bill has no cards: parts between plain lines, items as rows, three steps below 1024px with a
@@ -451,23 +450,23 @@ Rhodonite, as itrium.id applies it, plus the two edge grays that the tools' cont
 tokens live in `src/app.css`: the palette's `--bg`, `--surface`, `--elevated`, `--border`, `--text`,
 `--muted`, `--accent`, `--on-accent`, `--accent-edge` and `--focus` from `@itrium/palettes`, and the
 site's own `--control-border` and `--accent-text`. Each swaps value between dark and light, by the
-device's setting unless the footer's choice says otherwise. The `.inverse-field` scope sets them
-again for the index's first featured field, from the other theme, and the `.graphite-bar` scope
-sets them to dark mode's for Split bill's bottom bar on a light page. The binding rules are in the handbook's
-`itrium/brand.md`.
+device's setting unless the footer's choice says otherwise. The `--inverse-*` variables hold the
+other theme's values on the root, and the index's first field takes them (the rules on `.tool-field`
+in `src/app.css`); the `.graphite-bar` scope sets them to dark mode's for Split bill's bottom bar
+on a light page. The binding rules are in the handbook's `itrium/brand.md`.
 
 ### Primary
 
-- **Pastel pink** (`pastel-pink`): the accent, always as a fill. The primary button, the index's
-  starts, the selected tag chip, the selection highlight, the skip link, and Flint's mark, the
-  stone itself. On graphite (including the first featured field on a light page) it's also the
-  focus outline, the line of a state, and pink text.
+- **Pastel pink** (`pastel-pink`): the accent, always as a fill. The primary button, the selected
+  tag chip, the selection highlight, the skip link, and Flint's mark, the stone itself. On graphite
+  (including the index's first field on a light page) it's also the focus outline, the line of a
+  state, and pink text, such as that field's start.
 - **Deep rose** (`deep-rose`): pink as a line on light backgrounds (`--accent-edge`). The edge of
-  a selected chip, an unsure receipt line, a note's edge, a field with a problem in it, and the
-  start's edge in any light field (including the first featured field on a dark page). It reaches
-  3:1 on white.
+  a selected chip, an unsure receipt line, a note's edge, and a field with a problem in it. It
+  reaches 3:1 on white.
 - **Rose text** (`rose-text`): pink as text on light backgrounds (`--accent-text`). Action lines
-  with the arrow, such as the tools elsewhere, a bill shared from this device, and WhatsApp
+  with the arrow, such as the index's starts ("Split a bill"), the tools elsewhere, a bill shared
+  from this device, and WhatsApp
   click-to-chat's "Make a QR code for this number". 4.8:1 on paper elevated, 5.4:1 on white: AA
   with little headroom, so never put it on a pink tint.
 
@@ -475,16 +474,16 @@ sets them to dark mode's for Split bill's bottom bar on a light page. The bindin
 
 - **Graphite** (`graphite`): the dark page, the field fill and inset lists in dark mode, light
   mode's text, the text on pink, always, and the ripples cut into Flint's mark. On a light page it
-  is also the first featured field and Split bill's bottom bar.
+  is also the index's first field and Split bill's bottom bar.
 - **Graphite surface** (`graphite-surface`) and **graphite border** (`graphite-border`): in dark
   mode, the floating list, the update notice, dividing lines, Split bill's bottom bar on a dark
-  page, the error page's panel, the second featured field, a hovered button on the page, and QR
+  page, the error page's panel, the index's second field, a hovered button on the page, and QR
   code's empty sheet, which waits in this gray rather than glaring white.
 - **Graphite raised** (`graphite-raised`, the palette's elevated gray) and **graphite raised
   border** (`graphite-raised-border`): inside the error page's panel in dark mode, what steps up
   from it and its dividing lines. The raised border (#4f4f4f) is the one structural gray outside the
   palette, used only there (`.band` in `src/app.css`), a step above graphite raised.
-- **Off-white** (`off-white`): text on graphite, including the first featured field on a light
+- **Off-white** (`off-white`): text on graphite, including the index's first field on a light
   page.
 - **Muted gray on dark** (`muted-gray-on-dark`) and **muted gray on light**
   (`muted-gray-on-light`): secondary text such as Flint's line, "What leaves it", introductions,
@@ -494,13 +493,13 @@ sets them to dark mode's for Split bill's bottom bar on a light page. The bindin
   (`control-edge-on-light`): the border of every field, button, chip and floating list
   (`--control-border`). They reach 3:1 against the page and every surface on it, where the softer
   border colors don't.
-- **Paper elevated** (`paper-elevated`, `--elevated`): a step down from paper. The second featured
-  field on a light page, the first on a dark page, a hovered button on the page, and the error
+- **Paper elevated** (`paper-elevated`, `--elevated`): a step down from paper. The index's second
+  field on a light page, its first on a dark page, a hovered button on the page, and the error
   page's panel in light mode. Every text and line color still passes on it: text 12.5:1, muted
   4.7:1, rose text 4.8:1, control edge 4.0:1.
 - **Paper** (`paper`), **paper surface** (`paper-surface`) and **paper border** (`paper-border`):
-  light mode's page (and field fill, and the third featured field), the floating list and the
-  update notice, and dividing lines, including the hairlines above and below the featured row, the
+  light mode's page (and field fill, and the index's fields from the third on), the floating list
+  and the update notice, and dividing lines, including the hairlines between the index's fields, the
   lines between Split bill's parts and items, under its step bar, between a tool's fields and its
   answer, and between the rows of a list of tools or kinds.
 - **"All tools":** the page's own colors (`tools-menu`), full screen on a phone and a panel with a
@@ -523,29 +522,33 @@ sets them to dark mode's for Split bill's bottom bar on a light page. The bindin
 
 **The Vein Rule.** Pink marks something: the primary action, focus, what's selected, or the way
 onward. If you can't say what a pink element marks, it should be gray. Pink means one thing at a
-time, which is not the same as one element. In a tool, one pink button per view. On the index, one
-pink start in each featured field, the tools' equal starts ("Split a bill", "Chat with a number",
-"Make a code"): one meaning, three pills. Rose-text action lines serve the tools elsewhere, a shared
-bill and WhatsApp's hand-off to QR code as their way onward, and nothing else is pink but the mark.
+time, which is not the same as one element. In a tool, one pink button per view. The index has
+none: each field's start ("Split a bill", "Chat with a number", "Make a code") is a rose-text
+action line with the arrow, since six pink buttons would give pink six meanings on one screen.
+Rose-text action lines also serve the tools elsewhere, a shared bill and WhatsApp's hand-off to QR
+code as their way onward, and nothing else on the index is pink but focus and the mark (and the
+first field's start on a light page, where rose text turns pink on graphite).
 The fields, the search, "All tools", the tool symbols, a tool's title, the step bar, the shelf,
 the code, and the PDF tool's sheets, their numbers and the places to put a lifted page are never
 pink. On Split bill below 1024px the bar's "Next" counts toward
 the view: it is outlined until the step's own work has started (nobody added on step 1, nothing on
 the bill on step 2), so the step's own pink action ("Scan or paste a receipt") isn't doubled.
 
-**The Inverse Field Rule.** The index's first featured field (the `.inverse-field` scope) takes the
-colors of the theme the page is not in, every one of them: on a light page graphite, with off-white
+**The Inverse Field Rule.** The index's first field takes the colors of the theme the page is not
+in, every one of them, from the `--inverse-*` variables kept on the root by theme: on a light page
+graphite, with off-white
 text, muted gray on dark, pink focus, pink edges and pink text, and the dark control edge; on a dark
 page paper elevated, with graphite text, muted gray on light, deep-rose edges, rose text, graphite
 focus, and the light control edge. Nothing inside it reads the page's own colors. The owner chose
 this on 2026-11-24 and accepted its cost: a bright band across a dark page, in exchange for fields
 told apart strongly in both themes. The second field takes the page's own colors on a step off it
-(paper elevated, or graphite surface on a dark page), and the third is the page. The contrast for
-each pairing is in the comment above the scope in `src/app.css`.
+(`--step-bg`: paper elevated, or graphite surface on a dark page), and the rest are the page. Which
+field is first goes by position: the first A to Z on a first visit, the tool opened last after
+that. The contrast for each pairing is in the comment above the variables in `src/app.css`.
 
 **The Graphite Bar Rule.** Split bill's bar at the bottom of a phone's screen is graphite on a light
 page, with every color inside it from dark mode (the `.graphite-bar` scope: off-white text, pink
-focus and edges, the dark control edge), like the first featured field. On a dark page it does not invert:
+focus and edges, the dark control edge), like the index's first field. On a dark page it does not invert:
 it stays dark, a step up to graphite surface, because a bright band held under the thumb at a dim
 table is too much.
 
@@ -559,8 +562,8 @@ or radio button takes the text color, not pink, so it never competes with the ne
 
 **The Every-Surface Rule.** Contrast is checked on every surface text sits on: page, inset
 list, note, the bottom bar, update notice, the "All tools" panel, the error page's panel, and each
-featured field in both themes. Text needs 4.5:1. Focus outlines, control edges and state lines need
-3:1. The tightest are the first featured field on a light page (control edge 3.7:1) and on a dark
+of the index's field tones in both themes. Text needs 4.5:1. Focus outlines, control edges and
+state lines need 3:1. The tightest are the index's first field on a light page (control edge 3.7:1) and on a dark
 page (muted 4.7:1, rose text 4.8:1).
 
 ## Typography
@@ -570,20 +573,19 @@ page (muted 4.7:1, rose text 4.8:1).
 
 **Character:** One variable typeface from the Indonesian foundry Tokotype carries every role, the
 same as on itrium.id. Hierarchy comes from weight and size alone: extra-bold, tightly tracked tool
-names at poster scale, bold headings in sentence case, and plain, readable working text. It's
+names, bold headings in sentence case, and plain, readable working text. It's
 served from the site itself.
 
 ### Hierarchy
 
-- **Tool name** (`tool-name`): a tool's name in its featured field, extra-bold at -0.04em, 0.95
-  line height, under its symbol. 2.5rem (40px) on phones, the token size (60px) from 640 px while
-  the fields stack, 2.25rem (36px) from 1024 px where three sit side by side, and 3rem (48px) from
-  1280 px. Shown with non-breaking hyphens, so "click-to-chat" never breaks at one (the name itself
-  keeps plain ones, for search).
+- **Tool name** (`tool-name`): a tool's name in its field on the index, extra-bold at -0.03em,
+  1.05 line height, under its symbol, underlined while the field is hovered, broken inside a word
+  only when it must be. 1.25rem (20px) on phones, 1.875rem (30px) from 640 px, and the token size
+  (36px) from 1024 px.
 - **Display** (`display`): the error page's heading. 3rem on phones, the token size from 640 px.
-- **Index name** (`index-name`): "Flint", the index's `h1`, extra-bold at -0.04em, always one step
-  below the tools' names: 2.25rem (36px) on phones, the token size (48px) from 640 px, 2.25rem
-  (36px) from 768 px, 1.875rem (30px) from 1024 px, and 2.25rem (36px) from 1280 px.
+- **Index name** (`index-name`): "Flint", the index's `h1`, extra-bold at -0.04em, a step below the
+  tools' names from 1024 px (see the Tools Lead Rule): 2.25rem (36px) on phones, the token size
+  (48px) from 640 px, 2.25rem (36px) from 768 px, and 1.875rem (30px) from 1024 px.
 - **Tool title** (`tool-title`): a tool's name at the top of its page, the `h1`, extra-bold at
   -0.04em and 0.95 line height like its name in its field, 0.75rem under its symbol, with the
   introduction 0.75rem under it. 2.25rem (36px) on phones, the token size (48px) from 640 px.
@@ -595,29 +597,30 @@ served from the site itself.
   count beside it ("People (4)") is muted and regular weight. QR code's shelf takes the same voice
   a size down (1.125rem, -0.02em): it's an offer, not a part.
 - **Lead line** (`lead-line`): Flint's muted line beside its name (under it when they don't fit),
-  at most 36rem wide; and what a tool does, in its field. 1.125rem on phones, the token size from
-  640 px, and 1.125rem again from 1024 px inside the three fields side by side.
-- **Stays heading** (`stays-heading`): "Nothing else leaves", under the fields, and "All tools"
-  over the A-to-Z list there. 1.25rem on phones, the token size from 640 px.
-- **Fact** (`fact`): what leaves a tool, in its field, at most 28rem wide, and the three facts under
-  the fields. 1rem on phones, the token size from 640 px, 1rem again in the fields from 1024 px.
-- **Start** (`start`): the label of a field's pink start, bold, never wrapping.
+  at most 36rem wide, 1.125rem on phones and the token size from 640 px. What a tool does, in its
+  field, takes the same voice smaller, in the text color: 0.875rem on phones, 1.125rem from 640 px.
+- **Stays heading** (`stays-heading`): "Nothing else leaves", under the fields. 1.25rem on phones,
+  the token size from 640 px.
+- **Fact** (`fact`): the three facts under the fields, 1rem on phones, the token size from 640 px;
+  and what leaves a tool, in its field, 0.875rem on phones and 1rem from 640 px.
+- **Start** (`start`): the label of a field's start on the index, a bold rose action line with the
+  arrow, 0.875rem on phones and the token size from 640 px.
 - **Step tab** (`step-tab`): the three steps' names in Split bill's step bar, semibold, never
   wrapping, 0.8125rem (13px) below 400 px so the three fit on the narrowest phones.
 - **Nav** (`nav`): the header's links to the tools, semibold, each with its symbol; and a tool's
   name in a row of tools (the index's search, "All tools") and a kind's name on QR code's shelf.
-- **Initial** (no token): the letter over each group in an A-to-Z list, extra-bold, 1.25rem in
-  "All tools" and 1.875rem at -0.04em on the index, where it appears only once a letter holds two
-  tools; hidden from screen readers, since the names under it say it.
+- **Initial** (no token): the letter over each group in "All tools"'s A-to-Z list, extra-bold,
+  1.25rem, there only once a letter holds two tools; hidden from screen readers, since the names
+  under it say it.
 - **Page number** (no token): the number on each of the PDF tool's sheets, bold 0.75rem tabular
   figures on its graphite pill, turned back upright when the sheet is turned; hidden from screen
   readers, since each page's name says it.
 - **Minor heading** (`minor-heading`): the heading of the tools on sites of their own, under the
-  facts, bold at body size.
+  facts, and "Opened lately" and "A to Z" over the index's fields, bold at body size.
 - **Body** (`body`): a tool's introduction (at 1.625 line height under its title, muted, or in
   the text color at medium weight in a friend's view of a shared bill), and running prose.
-- **Leaves heading** (`leaves-heading`): "What leaves it", bold and muted at 0.875rem, heading the
-  fact it sits over in each featured field; and "Opened lately" and "A to Z", heading their lists
+- **Leaves heading** (`leaves-heading`): "What leaves it", bold and muted at 0.875rem, 0.75rem on phones
+  and the token size from 640 px, heading the fact it sits over in each field on the index; and "Opened lately" and "A to Z", heading their lists
   in "All tools".
 - **Control** (`control`): field text, chips, notes, hints, amounts, the bottom bar's lines and
   the shared bill's line in Split bill's field, at 0.875rem. On touch screens field
@@ -633,11 +636,12 @@ tool's pages and size) use tabular figures.
 **The One Typeface Rule.** Plus Jakarta Sans does everything. Never add a second family, and never
 load a font from another domain.
 
-**The Tools Lead Rule.** On the index, the tools' names are the largest type at every width, and
-Flint's own name steps down with them: 40 over 36 on phones, 60 over 48 from 640 px, 60 over 36
-from 768 px, 36 over 30 from 1024 px, 48 over 36 from 1280 px. A new size for one is a new size for
-the other. From 1024 px the names are sized so the longest word ("click-to-chat") fits a third of
-the column. On a tool page the tool's title is the largest type, in the same extra-bold voice.
+**The Tools Lead Rule.** On the index from 1024 px, the tools' names (36 px) are the largest type
+and Flint's own name (30 px) a step below them. Below 1024 px the fields are half the width and
+their names are set to fit two to a row (20 px on phones, 30 from 640 px), so Flint's name (36,
+48 from 640 px, 36 from 768 px) leads there: the fields lead by their tone and their number, not
+their size. A new size for one is a new size for the other. On a tool page the tool's title is the
+largest type, in the same extra-bold voice.
 
 **The No Kicker Rule.** A heading is the first thing in its block. No eyebrow, category label,
 small uppercase heading or back link sits above it. Nothing here is set in uppercase. A line that
@@ -647,15 +651,15 @@ above the names it groups, and is hidden from screen readers.
 
 ## Layout
 
-- **Widths:** the header, the footer, Flint's name above the fields and the facts below them sit in
-  the 72rem content column (`content-width`). The error page's panel is the same width, inset from
+- **Widths:** the header, the footer, the index's fields, Flint's name above them and the facts
+  below them sit in the 72rem content column (`content-width`). The error page's panel is the same width, inset from
   the viewport by 0.75 to 1.25rem (`gutter-panel`). Below 1024 px a tool sits in a narrow working
   column: 36rem (`form-width`) for WhatsApp click-to-chat, QR code, Resize and convert images and
   Combine and shrink PDFs, 42rem (`tool-width`) for Split bill. From 1024 px all five take the 72rem
   column, the answer in its own column beside the form.
 - **Gutters:** 1.25rem on phones (`gutter-phone`), 2rem from 640 px (`gutter-wide`).
 - **Header:** one row in the 72rem column, 1.5rem above and below: the mark and "Flint" on the
-  left; on the right the featured tools' links, 2rem apart, from 1024 px only, then "All tools".
+  left; on the right the first three tools' links, 2rem apart, from 1024 px only, then "All tools".
   Below 1024 px the row is the mark, the name and "All tools", nothing else.
 - **"All tools":** a modal dialog. On phones it fills the screen (`100dvh`), padded 1.25rem; from
   640 px it is a centered panel 32rem wide (`menu-width`), at most 80% of the screen's height,
@@ -666,43 +670,38 @@ above the names it groups, and is hidden from screen readers.
   2.5rem from 1024 px (`part-wide`), the first with none above. WhatsApp click-to-chat's fields sit 1rem
   apart, with its answer 1.25rem under the line below them. Fields and their hints step in 0.5rem to
   1rem.
-- **The featured fields (index):** one per featured tool, in the registry's order (Split bill,
-  WhatsApp click-to-chat, QR code), in a row with a `--border` hairline above and below it. Below
-  1024 px they stack full width, edge to edge, with no gap between them. From 1024 px they sit side
-  by side in three equal columns, at least 28rem tall (`field-height`). The fields run to the
-  screen's edges, but their content lines up with the header's column: the first field's left
-  padding and the last's right padding are `max(2rem, calc((100cqw - 72rem) / 2 + 2rem))` (`100cqw`
-  is `main`'s width, a size container, so no scrollbar's width spills over), and every padding
-  between fields is 2.5rem (`field-inner-gutter`). Stacked, a field is padded 1.25rem (2rem from
-  640 px) at the sides, 2.5rem at the top (`field-top-phone`) and 3rem at the bottom; side by side,
-  1.5rem at the top (`field-top`) and 2.5rem at the bottom.
-- **Inside a field:** the symbol (2rem on phones, 2.5rem from 640 px), the name 1 to 1.25rem under
-  it, what the tool does, "What leaves it" and the fact, a line kept for a shared bill, then the
-  start. Side by side, each name keeps two lines of room (`min-height: 1.9em`) and what each does
-  keeps two lines (2.75em), so the fields' lines meet across them whichever name wraps. The start
-  drops to the bottom of the field (`margin-top: auto`) from 1024 px.
+- **The fields (index):** every tool, one field each, in a grid in the 72rem column under a
+  `--border` hairline: two equal columns below 1024 px, three from 1024 px, where each field is at
+  least 24rem tall (`field-height`). The grid has no padding of its own, so on a phone the fields
+  run to the screen's edges, and on a screen wider than the column the grid is inset with it. A
+  field's content is padded 1rem at the sides on phones and 2rem from 640 px, where the outer
+  fields' content lines up with the header's; 1.5rem at the top on phones (`field-top-phone`),
+  2rem from 640 px (`field-top`), and 1.5rem at the bottom. Each field draws a 1 px `--border` line
+  on its right and below as a shadow into a 1 px gap, and the grid clips the lines past its edges.
+  Once tools have been opened on this device, "Opened lately" and "A to Z" each take a full row
+  between the same hairlines.
+- **Inside a field:** the symbol (1.75rem on phones, 2.25rem from 640 px), the name 0.75rem under it
+  (1rem from 640 px), what the tool does, "What leaves it" and the fact, for Split bill a line for a
+  bill shared from this device, then the start, pushed to the bottom of the field (`margin-top:
+auto`) with at least 1.25rem above it, so the starts of a row line up.
 - **Above the fields:** Flint's name and its line share one baseline, 2.5rem apart, and wrap when
   they don't fit; the search sits under them, at most 36rem wide. From 1024 px the search sits
   beside them on the right, 24rem wide (`search-width`), held at the top of the row, so the field
   stays put and its answers only ever grow downward.
-- **Below the fields:** once there are more tools than `FEATURED_COUNT` (five tools, three
-  featured, today), "All tools", every tool A to Z, in two columns from 768 px and three from
-  1024 px. While each letter holds one tool it is a plain list, each entry under a hairline; once a
-  letter holds two (`needsLetters` in `src/lib/tools.ts`), each letter's group sits under a hairline
-  and its initial. It is not rendered while every tool is featured. Then "Nothing else leaves" and its
-  three facts, in three columns from 768 px, 2.5rem apart; then, past a hairline, the tools on
+- **Below the fields:** "Nothing else leaves" and its three facts, in three columns from 768 px, 2.5rem apart; then, past a hairline, the tools on
   sites of their own and "Read the source", side by side and wrapping.
 - **What the browser remembers:** read after the page loads from what the browser already keeps,
   never stored or sent. A bill in progress in this tab lives on the device, so it is said in Split
   bill's field, in place of what the tool does ("Your bill in progress: 3 people, 5 items, Rp
   459.250."), and the start says "Continue your bill". A bill shared from this device is what left
-  it, so it is said under what leaves it, with a rose-text action line to it. Both arrive into space
-  already kept for them. The tools opened lately (ids only, under `flint-recent-tools` in local
-  storage) are read only when "All tools" opens.
-- **First viewport:** at 1440 by 900, 1280 by 800 and 1024 by 768, the header, Flint, its line and
-  the search, and all three featured fields with their starts, are on the first screen; Flint and
-  its line sit tighter from 1024 px (1rem above, 1.5rem below) to make room. On a 390 by 844 phone,
-  the header, Flint, its line, the search, and Split bill's field with its start are.
+  it, so it is said under what leaves it, with a rose-text action line to it. Both arrive into
+  space kept for them (see the Kept Space Rule). The tools opened lately (ids only, under
+  `flint-recent-tools` in local storage) are read before the page is drawn, by `static/theme.js`,
+  to order the fields, and again when "All tools" opens.
+- **First viewport:** at 1440 by 900, 1280 by 800, 1024 by 768 and on a 390 by 844 phone, the
+  header, Flint, its line and the search, and the first row of fields with their starts, belong on
+  the first screen; Flint and its line sit tighter from 1024 px (1rem above, 1.5rem below) to make
+  room.
 - **Tool page:** the header, then the tool's title (its symbol, its name and the introduction,
   nothing else), its padding inside the tool's own width so it lines up with the header and the
   tool, 0.5rem under the header on phones and 1.5rem from 640 px, then the tool 1.5rem under it. No
@@ -761,15 +760,16 @@ above the names it groups, and is hidden from screen readers.
 - **Breakpoints:** Tailwind's defaults, 640, 768, 1024 and 1280 px, plus `pointer-coarse` for touch
   sizing.
 
-**The Featured Fields Rule.** The index leads with the featured tools, one full-bleed field each,
-side by side from 1024 px and told apart by tone. A field holds its tool's symbol, name, what it
-does, what leaves it and its own pink start, and nothing else. No cards inside or around them, no
-hero over them, no column of boxes. Every other tool waits in the A-to-Z list under them and in
-"All tools", never as a smaller field or a card.
+**The Equal Fields Rule.** The index is every tool as a field of the same size, square-edged,
+divided by hairlines and told apart by tone, which goes to positions, never to tools. A field holds
+its tool's symbol, name, what it does, what leaves it and its start, and nothing else. No cards
+inside or around them, no hero over them, no column of boxes, and no tool as a smaller field, a
+row or a card.
 
-**The Kept Space Rule.** What the browser remembers arrives into a space already kept for it (what
-Split bill does keeps two lines, 2.75em; the shared bill's line keeps 3rem, `kept-line`; side by
-side every field keeps both), so nothing moves under a finger when it appears. The same holds inside
+**The Kept Space Rule.** What the browser remembers arrives into a space already kept for it, so
+nothing moves under a finger when it appears. On the index, Split bill's field keeps three
+lines for its line, where a bill in progress replaces it, and 3.5rem under what leaves it for a
+bill shared from this device, so its row doesn't grow when either arrives after the page loads. The same holds inside
 a tool: the code's empty sheet keeps its place, the line under a number and the note under "Link or
 text" keep two lines (`note-slot`), Save as PNG and Save as SVG are there before there's a code,
 the status line under them keeps two lines, and "Copy link" keeps its width when it says "Copied".
@@ -789,7 +789,7 @@ tab, in any order. Whatever a control sends focus to brings its own step on scre
 gate: nothing is removed from the page, and nothing is checked before moving on.
 
 **The First Screen Rule.** On a phone, the first field of a tool is visible without scrolling, and
-on the index Split bill's start is; from 1024 px every featured field's start is. If a new element
+on the index the first row of fields with their starts is, at every width. If a new element
 would push any of them down, it belongs lower on the page.
 
 **The Answer In Reach Rule.** Wherever a tool is being filled in, its answer is one glance or one
@@ -803,7 +803,8 @@ result lands on it, not on the form that made it.
 
 Surfaces are flat. Depth comes from tonal steps (page, then the floating list and the update
 notice a step up, then raised inside the error page's panel) and from borders. The index has no
-depth at all: its featured fields are flat and side by side, told apart by tone. WhatsApp
+depth at all: its fields are flat and laid edge to edge, told apart by tone, their hairlines drawn
+as 1 px shadows with no blur, which read as lines, not depth. WhatsApp
 click-to-chat and QR code have none: their fields and answers lie on the page, divided by a
 hairline, and QR code's sheet is flat with a hairline edge. Split bill has almost none: its parts
 lie on the page between hairlines, and its bottom bar is told apart by tone alone (graphite, or
@@ -825,7 +826,7 @@ glows, in either theme.
 
 ### Named Rules
 
-**The Only Floating Things Cast Shadows Rule.** Featured fields, buttons, chips, the "All tools"
+**The Only Floating Things Cast Shadows Rule.** The index's fields (beyond their 1 px hairlines), buttons, chips, the "All tools"
 panel, the error page's panel, the code's sheet, a page's sheet at rest, the bottom bar and the
 save bar never get a drop shadow. A control responds by filling
 with the next tonal step, a header link by its underline, and an arrow by moving 4 px on.
@@ -833,7 +834,7 @@ with the next tonal step, a header link by its underline, and an arrow by moving
 ## Shapes
 
 Soft and rounded, with the radius growing with the size of the object, on the same scale as
-itrium.id. Buttons, starts, chips and the info button are pills (`full`). Fields, notes and
+itrium.id. Buttons, chips and the info button are pills (`full`). Fields, notes and
 floating lists get 0.5rem (`sm`), and so do the undo line and the inset under an opened share;
 options inside a list a little less (0.375rem). Inset lists, receipt lines and the receipt photo
 get 0.75rem (`md`). The update notice and the "All tools" panel from 640 px get 1rem (`lg`). QR
@@ -843,10 +844,9 @@ away from the element. Headings and items that the page itself moves focus to (`
 show none: focus still moves and is announced, but a ring there read as a stray selection box. Edges
 are 1 px hairlines, notes included.
 
-The index's featured fields are the one exception to rounding: square edges (`none`), running to
-the screen's edges and meeting on straight lines, with no border, rim or rule between them. The
-change of tone is the line, and the third field, the page's own tone, is held by the hairlines
-above and below the row. The detector runs with no ignores (`.impeccable/config.json`).
+The index's fields are the one exception to rounding: square edges (`none`), meeting on straight
+1 px hairlines that each field draws on its right and below, with no border, rim or rule beyond
+them. The fields on the page's own tone are held by those hairlines alone. The detector runs with no ignores (`.impeccable/config.json`).
 
 Each tool has one symbol, drawn as a 4-unit stroke on a 40-unit square in the text color: a circle
 with its left half filled for Split bill, a speech mark for WhatsApp click-to-chat, and a code's
@@ -854,7 +854,7 @@ three corner squares (2-unit corners) with a filled module for QR code, and a pi
 (3-unit corners), hills and a filled sun for Resize and convert images, and two sheets with a
 folded corner each, one over the other, two lines on the front one, for Combine and shrink PDFs
 (`src/lib/ToolSymbol.svelte`).
-1.25rem in the header and in a row of tools, 2rem in a field on phones and 2.5rem from 640 px
+1.25rem in the header and in a row of tools, 1.75rem in a field on phones and 2.25rem from 640 px
 (`symbol-field-phone`, `symbol-field`), and 1.75rem over a tool's title on phones, 2rem from 640 px
 (`symbol-title-phone`, `symbol-title`). It repeats the tool's name, so it's hidden from screen
 readers.
@@ -888,8 +888,8 @@ The arrow is drawn, not typed: one SVG, the same as itrium.id's `Arrow.svelte`, 
 round-capped stroke in the current color, sized to the text beside it. A selected chip carries a
 check mark, so selection never rests on color alone.
 
-**The Square Field Rule.** The featured fields have square edges and meet on straight lines. No
-arcs, rails, rims, dashes or shadows on the index.
+**The Square Field Rule.** The index's fields have square edges and meet on straight 1 px
+hairlines. No arcs, rails, rims, dashes or blurred shadows on the index.
 
 ## Components
 
@@ -912,11 +912,11 @@ Pressable pills, soft and sure-footed. There are three kinds, and pink is the ma
   sit side by side, each growing to share the row, at 1rem text with 0.875rem of padding above and
   below and 1rem at the sides, neither ever breaking onto two lines (on the narrowest phones the
   second moves under the first).
-- **Start:** the primary button at the scale of its field, 1rem by 1.75rem of padding and bold
-  1.125rem (`start`), never wrapping, at the bottom of the field from 1024 px. One per featured
-  field: "Split a bill" (or "Continue your bill"), "Chat with a number" and "Make a code". Its edge
-  follows the field's ground, not the page's: pink on graphite, deep rose on paper elevated and
-  paper.
+- **Start:** on the index, not a button. Each field's start ("Split a bill", or "Continue your
+  bill") is a bold rose-text action line with the drawn arrow, 0.875rem on phones and 1.125rem from
+  640 px (`start`), at the bottom of the field. Its link is stretched over the whole field, so the
+  field takes a press anywhere, and its 2 px focus outline is drawn round the whole field, 4 px
+  inside its edge. Its color follows the field's ground: pink in the first field on a light page.
 - **Secondary:** transparent, with a 1 px control-edge border and medium weight. Every other
   action beside the primary. On the page itself ("Read the source") it fills with the elevated
   step on hover.
@@ -924,7 +924,8 @@ Pressable pills, soft and sure-footed. There are three kinds, and pink is the ma
   For actions inside a part, "Next" before a step's work has started, "Add a message" on WhatsApp
   click-to-chat, "All tools" in the header (with its magnifier) and "Close" in its dialog, and the
   update notice.
-- **Hover:** the primary and the start fade to 85% opacity. Secondary and small fill with the page
+- **Hover:** the primary fades to 85% opacity; on the index a field underlines its name and nudges
+  its start's arrow. Secondary and small fill with the page
   color on a surface; on the page itself (`secondaryButtonOnPage`, `smallButtonOnPage`) they fill
   with paper elevated, or graphite surface in dark mode.
 - **Disabled:** a not-allowed cursor, with a line beside it saying why (`SPLIT_BILL.missing`).
@@ -935,7 +936,7 @@ Pressable pills, soft and sure-footed. There are three kinds, and pink is the ma
   line under it: QR code's two saves before there's a code ("There's no code to save yet: type what
   it should open first."), gone as soon as there is one.
 - **Focus:** a 2 px outline 3 px away, pastel pink on graphite and graphite on light backgrounds,
-  by the ground the button sits on (so in the first featured field, the inverse of the page's, and
+  by the ground the button sits on (so in the index's first field, the inverse of the page's, and
   in the bottom bar, pink).
 - **Text actions:** small actions that aren't the point, such as "Everyone", "Nobody", "Remove"
   and "Remove the message", are muted, underlined 4 px below the text, and turn to the text color
@@ -983,7 +984,7 @@ nothing to say why ("uk" in "Luksemburg").
 
 ### Cards
 
-No page has a card. The index's featured fields, Split bill's parts, and every other tool's
+No page has a card. The index's fields, Split bill's parts, and every other tool's
 settings and answers lie on the page.
 
 - **WhatsApp click-to-chat and QR code:** no card. The fields, a hairline, then the answer, as
@@ -996,48 +997,48 @@ settings and answers lie on the page.
   edge, 0.75rem radius (`md`), divided by hairlines. A receipt line we couldn't check takes a pink
   edge and a "Check this" mark with an icon, not just the color.
 
-### Featured, then the rest (signature, the index)
+### Equal fields (signature, the index)
 
-The index as its featured tools, laid edge to edge: one full-bleed field each, with Flint's name,
-its line and a search above, and the facts below (`src/routes/+page.svelte`, reading the registry
-in `src/lib/tools.ts`). It replaced Two halves, built for two tools; before that the Rantang (#73),
-a stacked food carrier the owner found still "a stack of boxes", and the Device Map (#71) and the
-line-item strip (#70), both turned down as receipt-like.
+Every tool as a field of the same size, laid edge to edge with hairlines between: two to a row on
+a phone, three from 1024 px, in the 72rem column (`src/routes/+page.svelte`, reading the registry
+in `src/lib/tools.ts`). Flint's name, its line and the search come above, the facts below. It
+replaced "Featured, then the rest", which led with three tools as full-width fields and listed the
+others A to Z under them: with six tools, three of them were always second.
 
-- **The tones, by position:** the first field is the inverse of the page (`.inverse-field`):
-  graphite with dark mode's colors on a light page, paper elevated with light mode's colors on a
-  dark page. The second is paper elevated on a light page and graphite surface on a dark one, with
-  the page's own colors. The third is the page itself, between the hairlines above and below the
-  row. A tone belongs to the position, not to the tool.
-- **Contents, top to bottom:** the tool's symbol; its name in tool-name type (the section's
-  heading); what it does in lead-line type, or the bill in progress; "What leaves it" in
-  leaves-heading type and the fact in fact type; a line kept for a bill shared from this device,
-  with an action line to it (in the other fields the same space is kept only side by side); and
-  the start.
+- **The order:** A to Z on a first visit. Once tools have been opened on this device, up to three
+  lead, most recent first, under "Opened lately", and the rest follow under "A to Z"; the
+  headings show only then. The page is prerendered, so `static/theme.js` reads the recent ids
+  (`flint-recent-tools`, already kept for "All tools") before the page is drawn and marks the
+  root (`data-recent1` to `3`); rules on `.tool-field` in `app.css` move those fields to the front
+  with CSS `order`, so nothing jumps after loading. `markRecent` keeps the marks current when a
+  tool is opened without a reload. A new tool needs its id in both files: `src/index.test.ts`
+  checks them against the registry.
+- **The tones, by position:** the first field is the inverse of the page, the second a step off
+  it, the rest on the page itself: on a first visit the first two A to Z, after that the two
+  opened last. The inverse colors live on the root by theme (`--inverse-*`, `--step-bg`), so the
+  rules need no theme conditions of their own. A tone belongs to the position, not the tool.
+- **Contents, top to bottom:** the tool's own symbol (never a placeholder square, which reads as
+  a checkbox); its name, extra-bold, underlined while the field is hovered; what it does, or the
+  bill in progress; "What leaves it" and the fact; for Split bill, a bill shared from this device
+  with its own action line; then the start ("Split a bill") in rose with the drawn arrow, its
+  link stretched over the whole field so the field takes the press anywhere. No pink buttons:
+  six would give pink six meanings on one screen.
+- **Hairlines:** each field draws its right and bottom line as a 1px shadow into a 1px gap, and
+  the grid clips what passes its edges, so a row that isn't full leaves page, not a gray block.
 - **The search:** one field, "Find a tool, or what you need done", the same search as "All
-  tools", by name or by what someone wants done ("wifi" finds QR code). Its answers come under it
-  as it's typed: rows between hairlines, each the tool's symbol, its name in semibold (underlined
-  on hover) and what it does, muted; "No tool for "…" yet." when nothing answers; Enter opens the
-  best one. A tool whose name holds the word typed comes before one that only lists it among its
-  words: "split" finds Split bill before Combine and shrink PDFs. Nothing pink.
-- **The rest:** once there are more tools than fields, "All tools", every tool A to Z, each entry
-  its symbol (1.25rem), its name in bold 1.125rem (underlined on hover), what it does, and what
-  leaves it, muted. A plain list, an entry under each hairline, while every letter holds one tool:
-  a letter per tool would weigh more than the names. Under extra-bold initials, a group under each
-  hairline, once a letter holds two (`needsLetters`). Not rendered while every tool is featured.
-- **Under the fields:** "Nothing else leaves" in stays-heading type, then three facts: what you
-  type, your bill in progress, your theme and the tools you opened lately stay on this device; no
-  cookies, no analytics, no trackers; with no connection, every tool still opens.
-- **Motion:** none of its own. The starts fade on hover like any primary button, and the shared
-  bill's action line nudges its arrow.
+  tools", with its answers under it as it's typed: rows between hairlines, each the tool's
+  symbol, its name and what it does; "No tool for "…" yet." when nothing answers; Enter opens the
+  best one. Nothing pink.
+- **Under the fields:** "Nothing else leaves" and its three facts.
+- **Motion:** none of its own. The start's arrow nudges on hover.
 
 **The Pinned Fact Rule.** What leaves a tool is said in that tool's field, above its start, before
-anyone presses it, and again beside it in the A-to-Z list. What never leaves is said once, under
+anyone presses it. What never leaves is said once, under
 the fields. Never collect them into a legend or a list apart from the tools they concern.
 
-**The Peer Rule.** The featured fields are equal: the same type, the same rhythm, the same size of
-start. No tool is a hero over the others; the inverse tone goes to the first field only so the
-fields read apart, not to rank it.
+**The Peer Rule.** The fields are equal: the same size, type and rhythm, and the same start. No
+tool is a hero over the others; the leading tones go to positions, so the fields read apart, not
+to rank a tool.
 
 ### All tools (signature, the header)
 
@@ -1492,14 +1493,14 @@ go instead, each row with the arrow.
 ### Navigation
 
 The header is the same plain row on every page, in the 72rem column: Flint's mark and name on the
-left; on the right, the featured tools from 1024 px and "All tools" at every width, so a person can
-go from one tool to any other in one press, or a press and a word.
+left; on the right, the first three tools (`FEATURED_COUNT`) from 1024 px and "All tools" at
+every width, so a person can go from one tool to any other in one press, or a press and a word.
 
 - **Mark:** the knapped stone, filled pink with its ripples cut in graphite, and no tile: one file
   for either theme (the compact one, 2.25rem tall, its ripples heavier). Beside it "Flint", bold
   at 1.25rem, 0.625rem away, at every width, underlined on the index (2 px, 6 px below,
   `aria-current="page"`). Mark and name are one link home.
-- **Tool links:** from 1024 px, each featured tool's symbol (1.25rem) and its short name ("Split
+- **Tool links:** from 1024 px, each of those tools' symbol (1.25rem) and its short name ("Split
   bill", "WhatsApp", "QR code") in nav type, 0.5rem apart, at least 2.75rem tall, 2rem between
   them, in the list named "Tools". The page you're on is underlined (2 px, 6 px below the text,
   `aria-current="page"`); the others underline on hover. Below 1024 px they are left to "All
@@ -1538,19 +1539,21 @@ it's announced once.
   before inventing anything. A difference between the two sites needs a reason a tool has and a
   page doesn't.
 - **Do** add a new tool to the registry (`src/lib/tools.ts`) once: its name, short name, line, what
-  leaves it, its start and its search words. The index's fields, its A-to-Z list, the header and
-  "All tools" all read from there.
-- **Do** keep the first featured field the inverse of the page in both themes, with every color
-  inside it from the other theme (`.inverse-field`), the second a tonal step off the page and the
-  third the page between hairlines; and check each pairing when one is added.
-- **Do** keep the tools' names a step above Flint's at every width, and each name two lines tall
-  side by side, so the fields' lines meet across them.
+  leaves it, its start and its search words. The index's fields, the header and "All tools"
+  all read from there. Its id also goes in `static/theme.js` and the `.tool-field` rules in
+  `src/app.css`, which `src/index.test.ts` checks against the registry.
+- **Do** keep the index's first field the inverse of the page in both themes, with every color
+  inside it from the other theme (`--inverse-*`), the second a tonal step off the page
+  (`--step-bg`) and the rest the page; give the tones to positions, never to tools; and check each
+  pairing when one is added.
+- **Do** keep every field on the index the same size, type and rhythm, its start at the bottom, and
+  the tools' names a step above Flint's from 1024 px (see the Tools Lead Rule).
 - **Do** give every tool one symbol and use it wherever the tool is named in the frame: the header,
   a row in a list of tools, its field and its title.
-- **Do** keep a tool's first field, and Split bill's start on the index, on the first phone screen,
-  and every featured start on the first screen at 1024 by 768, 1280 by 800 and 1440 by 900.
+- **Do** keep a tool's first field on the first phone screen, and the index's first row of fields
+  with their starts on the first screen on a phone and at 1024 by 768, 1280 by 800 and 1440 by 900.
 - **Do** list tools as rows between hairlines (symbol, name, what it does), the same in the
-  index's search, "All tools" and the A-to-Z list; and keep "Opened lately" by recency, ids only, on
+  index's search and "All tools"; and keep "Opened lately" by recency, ids only, on
   the device.
 - **Do** keep a slot for what may appear (a note under a field, a status line under saves, a button
   that can't act yet) before it appears, so nothing moves under a finger.
@@ -1594,23 +1597,24 @@ it's announced once.
 - **Don't** make the index read as a receipt, on any cue: no dashed lines, no gray-on-paper
   monochrome, no narrow column, no rows of entries as its front door. The owner turned down the
   line-item strip (#70) and the Device Map (#71) for exactly this. Rows belong to finding a tool
-  (the search's answers, the A-to-Z list under the fields), never in place of the fields.
+  (the search's answers, "All tools"), never in place of the fields.
 - **Don't** give the index a metaphor: no map, no food carrier, no object for the tools to sit in.
   The owner turned down the Device Map (#71) and the Rantang (#73) for this.
 - **Don't** draw the index as a column of stacked rounded boxes, or put cards, a legend or a hero
-  over the featured fields; a tool beyond them is a row, never a smaller field or a card.
-- **Don't** round the featured fields, inset them from the screen's edges, or draw an arc, rail,
-  rim, dash or shadow on the index.
+  over the fields; every tool is a field of the same size, never a smaller field, a row or a card.
+- **Don't** round the index's fields, or draw an arc, rail, rim, dash or blurred shadow on the
+  index.
 - **Don't** use pink as decoration, or give pink two meanings in one view: a tool has one pink
-  button, and the index's starts are all the primary action, one in each featured field. The
+  button, and the index has none: its starts are rose action lines, one in each field. The
   fields, the search, "All tools", the shelf, the code and the symbols are never pink.
-- **Don't** list every tool in the header: it holds the featured ones from 1024 px and "All tools".
+- **Don't** list every tool in the header: it holds the first three (`FEATURED_COUNT`) from
+  1024 px and "All tools".
 - **Don't** add a structural gray outside the palette. Its one exception, the error panel's raised
   border in dark mode (#4f4f4f), is a structural step above a palette gray; a new one needs the same
   reason, and a color change otherwise belongs in `@itrium/palettes`.
 - **Don't** put a small uppercase heading, eyebrow, kicker or back link above a heading.
 - **Don't** type arrows or chevrons as characters.
-- **Don't** give featured fields, buttons, chips, the "All tools" panel, the code's sheet, a page's
+- **Don't** give the index's fields (beyond their 1 px hairlines), buttons, chips, the "All tools" panel, the code's sheet, a page's
   sheet at rest, the error panel, the bottom bar or the save bar a drop shadow.
 - **Don't** dash anything at rest: the one dash is a place to put a lifted page, there only while
   one is lifted.
@@ -1626,7 +1630,7 @@ it's announced once.
 - **Don't** gate Split bill's steps, number them, or mark one done: they are free, in any order.
 - **Don't** invert the bottom bar on a dark page: it stays dark.
 - **Don't** use `#000000` or pure white text on pink. Graphite is `#2b2b2b`.
-- **Don't** put pastel pink text or lines on a light background, including the first featured field
+- **Don't** put pastel pink text or lines on a light background, including the index's first field
   on a dark page; or rose text and deep-rose lines on graphite, including that field on a light
   page.
 - **Don't** use a native `<select>`, inline styles, `data:` URLs, or anything from another domain.
