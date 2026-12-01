@@ -12,7 +12,7 @@
 <!-- A tool's symbol: a circle shared in half for Split bill, a speech mark for WhatsApp
      click-to-chat, and a code's three corner squares and a module for QR code,
      a picture's frame, hills and sun for Resize and convert images, two sheets, one over the
-     other, for Combine and shrink PDFs, and a die showing three for Pick at random. Drawn in the text
+     other, for Combine and shrink PDFs, a die showing three for Pick at random, and a padlock for Make a password. Drawn in the text
      color; it repeats the tool's name, so screen readers skip it. -->
 <svg
 	viewBox="0 0 40 40"
@@ -33,6 +33,10 @@
 		<path d="M11 9V5h19l6 6v20h-5" stroke-linejoin="round" />
 		<path d="M6 11h19l5 5v19H6Z" stroke-linejoin="round" />
 		<path d="M12 23h12M12 29h8" />
+	{:else if tool === 'password'}
+		<rect x="7" y="17" width="26" height="19" rx="3" />
+		<path d="M13 17v-5a7 7 0 0 1 14 0v5" />
+		<circle cx="20" cy="26.5" r="2.5" fill="currentColor" stroke="none" />
 	{:else if tool === 'pick'}
 		<rect x="5" y="5" width="30" height="30" rx="7" />
 		<circle cx="13" cy="13" r="3" fill="currentColor" stroke="none" />

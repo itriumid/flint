@@ -18,7 +18,7 @@ try {
 // with before it's drawn (see .tool-field in src/app.css). Their ids only, as "All tools" keeps
 // them; the ids here are Flint's tools, the same as in src/lib/tools.ts.
 try {
-	const tools = ['split-bill', 'whatsapp', 'qr-code', 'images', 'pdf', 'pick'];
+	const tools = ['split-bill', 'whatsapp', 'qr-code', 'images', 'pdf', 'pick', 'password'];
 	const opened = JSON.parse(localStorage.getItem('flint-recent-tools') ?? '[]');
 	if (Array.isArray(opened))
 		opened

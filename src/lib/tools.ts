@@ -2,10 +2,10 @@
 // read from here, so a new tool is added once. The words are in content.ts; this file decides the
 // order and how a search finds them.
 
-import { IMAGES, INDEX, NAV, PDF, PICK, QR_CODE, SPLIT_BILL, WHATSAPP } from './content';
+import { IMAGES, INDEX, NAV, PASSWORD, PDF, PICK, QR_CODE, SPLIT_BILL, WHATSAPP } from './content';
 import { matchChoices } from './search';
 
-export type ToolId = 'split-bill' | 'whatsapp' | 'qr-code' | 'images' | 'pdf' | 'pick';
+export type ToolId = 'split-bill' | 'whatsapp' | 'qr-code' | 'images' | 'pdf' | 'pick' | 'password';
 
 export interface Tool {
 	id: ToolId;
@@ -87,6 +87,17 @@ export const TOOLS: Tool[] = [
 		start: INDEX.starts.pick,
 		searchTerms:
 			'random picker name wheel draw lottery raffle door prize arisan winner choose decide shuffle order team group number generator dice roll coin flip heads tails'
+	},
+	{
+		id: 'password',
+		path: PASSWORD.path,
+		name: PASSWORD.name,
+		short: NAV.password,
+		line: PASSWORD.line,
+		leaves: INDEX.leaves.password,
+		start: INDEX.starts.password,
+		searchTerms:
+			'password generator passphrase pin code secure strong random generate login account uuid guid id diceware words'
 	}
 ];
 

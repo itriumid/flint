@@ -68,7 +68,8 @@ export const NAV = {
 	qrCode: 'QR code',
 	images: 'Resize images',
 	pdf: 'Combine PDFs',
-	pick: 'Pick at random'
+	pick: 'Pick at random',
+	password: 'Make a password'
 };
 
 // The index: every tool as a field of the same size, saying what it does and what leaves it before
@@ -82,7 +83,8 @@ export const INDEX = {
 		qrCode: 'Make a code',
 		images: 'Resize an image',
 		pdf: 'Combine PDFs',
-		pick: 'Pick a name'
+		pick: 'Pick a name',
+		password: 'Make a password'
 	},
 	leavesHeading: 'What leaves it',
 	leaves: {
@@ -91,7 +93,8 @@ export const INDEX = {
 		qrCode: 'Nothing. The code is made on your device, and the file stays there.',
 		images: 'Nothing. Your images are changed on your device and saved there.',
 		pdf: 'Nothing. Your files are put together on your device and saved there.',
-		pick: 'Nothing. Names are drawn on your device, and your lists are kept there.'
+		pick: 'Nothing. Names are drawn on your device, and your lists are kept there.',
+		password: 'Nothing. Passwords are made on your device and never kept.'
 	},
 	stays: {
 		heading: 'Nothing else leaves',
@@ -828,4 +831,84 @@ export const PICK = {
 		heads: 'Heads',
 		tails: 'Tails'
 	}
+};
+
+export const PASSWORD = {
+	path: '/make-a-password' as const,
+	name: 'Make a password',
+	description:
+		"Make a strong password, a passphrase of words, a PIN or a UUID, with your browser's own random numbers. Made on your device: nothing is kept or sent.",
+	introduction:
+		"A strong password, ready to copy. It's made on this device and nothing keeps it: close the page and it's gone.",
+	/** On the index and in "All tools": what the tool does. */
+	line: 'A strong password, passphrase or PIN.',
+	kinds: { password: 'Password', passphrase: 'Passphrase', pin: 'PIN', uuid: 'UUID' },
+	kindsFor: {
+		password: 'Letters, numbers and symbols',
+		passphrase: 'Words, easy to type',
+		pin: 'Numbers only',
+		uuid: 'An ID for software'
+	},
+	shelf: 'Something other than a password',
+	shelfElse: 'Something else',
+	/** For screen readers, in place of the cells. */
+	yours: {
+		password: 'Your password',
+		passphrase: 'Your passphrase',
+		pin: 'Your PIN',
+		uuid: 'Your UUID'
+	},
+	length: 'Length',
+	characters: (count: number) => `${count} characters`,
+	upper: 'Capital letters',
+	digits: 'Numbers',
+	symbols: 'Symbols',
+	plain: 'Leave out look-alikes',
+	plainHint: 'No 0 and O, or 1, l and I, which are easy to mix up when typed from another screen.',
+	key: { digit: 'Underlined: numbers', symbol: 'Shaded: symbols' },
+	strength: {
+		weak: 'Weak',
+		fair: 'Fair',
+		good: 'Good',
+		strong: 'Strong',
+		veryStrong: 'Very strong'
+	},
+	bits: (word: string, bits: number) => `${word}: about ${bits} bits.`,
+	pinNote:
+		'A PIN is only as safe as the lock that stops wrong guesses: use it where a few wrong tries lock it.',
+	uuidNote: 'Version 4: 122 random bits, so two are never the same in practice.',
+	copy: 'Copy',
+	copied: 'Copied.',
+	copyFailed: "We couldn't copy it: select it above and copy it yourself.",
+	another: 'Make another',
+	fewer: 'One fewer',
+	more: 'One more',
+	/** Said to a screen reader when a new one is made: never the password itself. */
+	made: {
+		password: 'New password made.',
+		passphrase: 'New passphrase made.',
+		pin: 'New PIN made.',
+		uuid: 'New UUID made.'
+	},
+	words: 'Words',
+	separator: 'Between words',
+	separators: { '-': 'Dash', '.': 'Dot', ' ': 'Space' },
+	capitals: 'Capital letters',
+	number: 'A number',
+	language: 'Words in',
+	languages: { english: 'English', indonesian: 'Bahasa Indonesia' },
+	loadingWords: 'Getting the words ready…',
+	credits: {
+		english: {
+			text: "English words from the EFF's long word list",
+			license: 'CC BY 3.0',
+			url: 'https://www.eff.org/dice'
+		},
+		indonesian: {
+			text: 'Indonesian words from kbbi-diceware, based on KBBI',
+			license: 'CC BY 4.0',
+			url: 'https://github.com/hv2henry/kbbi-diceware'
+		}
+	},
+	fair: "Every character and word is drawn with your browser's own random numbers, the kind used for encryption keys, and none is more likely than another."
 };
