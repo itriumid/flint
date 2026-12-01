@@ -2,10 +2,10 @@
 // read from here, so a new tool is added once. The words are in content.ts; this file decides the
 // order, which tools the index leads with, and how a search finds them.
 
-import { IMAGES, INDEX, NAV, PDF, QR_CODE, SPLIT_BILL, WHATSAPP } from './content';
+import { IMAGES, INDEX, NAV, PDF, PICK, QR_CODE, SPLIT_BILL, WHATSAPP } from './content';
 import { matchChoices } from './search';
 
-export type ToolId = 'split-bill' | 'whatsapp' | 'qr-code' | 'images' | 'pdf';
+export type ToolId = 'split-bill' | 'whatsapp' | 'qr-code' | 'images' | 'pdf' | 'pick';
 
 export interface Tool {
 	id: ToolId;
@@ -76,6 +76,17 @@ export const TOOLS: Tool[] = [
 		start: INDEX.starts.pdf,
 		searchTerms:
 			'pdf merge join combine scan document compress shrink reduce smaller kb mb size split extract pages rotate turn reorder delete password'
+	},
+	{
+		id: 'pick',
+		path: PICK.path,
+		name: PICK.name,
+		short: NAV.pick,
+		line: PICK.line,
+		leaves: INDEX.leaves.pick,
+		start: INDEX.starts.pick,
+		searchTerms:
+			'random picker name wheel draw lottery raffle door prize arisan winner choose decide shuffle order team group number generator dice roll coin flip heads tails'
 	}
 ];
 

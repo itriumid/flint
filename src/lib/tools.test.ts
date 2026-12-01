@@ -30,7 +30,11 @@ const extra = (name: string, searchTerms = ''): Tool => ({
 describe('the index', () => {
 	it('leads with three tools, and the rest wait in the A-to-Z list', () => {
 		expect(featured()).toHaveLength(3);
-		expect(names(theRest())).toEqual(['Resize and convert images', 'Combine and shrink PDFs']);
+		expect(names(theRest())).toEqual([
+			'Resize and convert images',
+			'Combine and shrink PDFs',
+			'Pick at random'
+		]);
 		expect(theRest(TOOLS.slice(0, 3))).toEqual([]);
 	});
 
@@ -39,6 +43,7 @@ describe('the index', () => {
 		expect(names(theRest(more))).toEqual([
 			'Resize and convert images',
 			'Combine and shrink PDFs',
+			'Pick at random',
 			'Word counter'
 		]);
 	});
@@ -54,8 +59,8 @@ describe('the index', () => {
 describe('aToZ', () => {
 	it('groups tools by their first letter, in order', () => {
 		const groups = aToZ([...TOOLS, extra('Stopwatch'), extra('Unit converter')]);
-		expect(groups.map((group) => group.letter)).toEqual(['C', 'Q', 'R', 'S', 'U', 'W']);
-		expect(names(groups[3].tools)).toEqual(['Split bill', 'Stopwatch']);
+		expect(groups.map((group) => group.letter)).toEqual(['C', 'P', 'Q', 'R', 'S', 'U', 'W']);
+		expect(names(groups[4].tools)).toEqual(['Split bill', 'Stopwatch']);
 	});
 });
 
@@ -70,6 +75,7 @@ describe('findTools', () => {
 	it('is every tool, A to Z, with nothing typed', () => {
 		expect(names(findTools(''))).toEqual([
 			'Combine and shrink PDFs',
+			'Pick at random',
 			'QR code',
 			'Resize and convert images',
 			'Split bill',

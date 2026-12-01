@@ -71,8 +71,8 @@ conventions above.
 
 ## This repository
 
-Flint, Itrium's free web tools at flint.itrium.id: prerendered pages (`/`,
-`/whatsapp-click-to-chat`, `/split-bill`), SvelteKit 3 with TypeScript and Tailwind CSS v4, on
+Flint, Itrium's free web tools at flint.itrium.id: prerendered pages (`/` and one for each tool,
+such as `/split-bill` and `/pick-at-random`), SvelteKit 3 with TypeScript and Tailwind CSS v4, on
 Cloudflare Workers through `@sveltejs/adapter-cloudflare`. Cloudflare's Workers Builds deploys
 `main`, so **anything merged ships.**
 
@@ -82,7 +82,11 @@ Cloudflare Workers through `@sveltejs/adapter-cloudflare`. Cloudflare's Workers 
   encrypted with a key from the link's code. The only storage is the tokens of bills shared from
   this device (`localStorage`, so whoever shared a bill can delete it), and Split Bill's draft of
   the bill being made (`sessionStorage`, approved by the owner: on the device only, cleared when
-  the tab closes, never sent anywhere; `src/lib/draft.ts`). Two more, approved by the owner: the
+  the tab closes, never sent anywhere; `src/lib/draft.ts`). Pick at random's lists (`localStorage`,
+  `flint-pick-lists`; `src/lib/lists.ts`): each list's name, names, chances and who's been picked,
+  approved by the owner on one condition, that the page says beside them what's kept, where, and
+  how to forget it. Keep that sentence on the page whenever the lists change. Two more, approved
+  by the owner: the
   theme chosen in the footer (`localStorage`, `flint-theme`; `src/lib/theme.ts`, applied before
   drawing by `static/theme.js`), and the site's own files, kept by the service worker in Cache
   Storage so Flint opens offline. The Content-Security-Policy in `vite.config.ts` (a `<meta>` tag
