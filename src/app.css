@@ -52,12 +52,24 @@
 
 .rest-heading {
 	order: 1;
-	display: none;
 }
 
-:root[data-recent1] .recent-heading,
-:root[data-recent1] .rest-heading {
+:root[data-recent1] .recent-heading {
 	display: block;
+}
+
+/* With nothing opened lately, "A to Z" isn't shown, but screen readers still get it: without it
+   the tools' own headings (h3) would follow the page's h1 with no h2 between. */
+:root:not([data-recent1]) .rest-heading {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border-width: 0;
 }
 
 :root[data-recent1='split-bill'] [data-tool='split-bill'],
